@@ -45,34 +45,6 @@ export const stats = [
   { value: "Dhaka", label: "Based in Bangladesh" },
 ];
 
-export const programs = [
-  { level: "Foundation", subjects: ["Science", "Business", "Arts"], note: "Bridge to undergraduate study" },
-  { level: "Undergraduate", subjects: ["Engineering", "Business", "Computer Science", "Health"], note: "Bachelor's degrees" },
-  { level: "Postgraduate", subjects: ["MBA", "Data Science", "Public Health", "Law"], note: "Master's degrees" },
-  { level: "PhD / Research", subjects: ["Engineering", "Sciences", "Social Sciences"], note: "Research opportunities" },
-];
-
-export const subjectCategories = [
-  { name: "Business & Management", icon: "💼", count: 0 },
-  { name: "Engineering & Technology", icon: "⚙️", count: 0 },
-  { name: "Computer Science & IT", icon: "💻", count: 0 },
-  { name: "Health & Medicine", icon: "🩺", count: 0 },
-  { name: "Arts & Humanities", icon: "🎨", count: 0 },
-  { name: "Law", icon: "⚖️", count: 0 },
-  { name: "Natural Sciences", icon: "🔬", count: 0 },
-  { name: "Social Sciences", icon: "🌍", count: 0 },
-];
-
-export const services = [
-  { title: "Universities & Course Selection", desc: "Shortlist the right universities and programmes for your profile, budget and goals.", icon: "🎓", by: "CARE" },
-  { title: "Application & Admission", desc: "End-to-end application handling and admission follow-up.", icon: "📝", by: "CARE" },
-  { title: "Documentation", desc: "Preparation and checking of your academic and supporting documents.", icon: "📄", by: "CARE" },
-  { title: "Scholarship Opportunities", desc: "Find and apply for scholarships you qualify for.", icon: "💰", by: "CARE" },
-  { title: "Visa & Air Ticket", desc: "Visa file preparation, guidance and travel booking support.", icon: "🛂", by: "CARE" },
-  { title: "Post-Arrival Support", desc: "Help settling in after you reach your destination.", icon: "✈️", by: "CARE" },
-  { title: "Career & PR Pathways", desc: "Guidance on work and residency options after your studies.", icon: "🧭", by: "CARE" },
-];
-
 // Pending from client. Pages render an empty-state when these are [].
 export type Scholarship = { name: string; country: string; amount: string; level: string };
 export type Testimonial = { name: string; course: string; quote: string; image: string };

@@ -10,23 +10,28 @@ import Reveal from "@/components/Reveal";
 import ApplySteps from "@/components/ApplySteps";
 import Flag from "@/components/Flag";
 import InquiryFormSection from "@/components/InquiryFormSection";
-import { formImage, intro, homeServices, servicesImage, introImage } from "@/lib/home";
+import { formImage, intro, servicesImage, introImage } from "@/lib/home";
 import UniversityCard from "@/components/universities/UniversityCard";
 import { scholarships, testimonials } from "@/lib/data";
 import { getCountries } from "@/lib/api/countries";
 import { getUniversities } from "@/lib/api/universities";
+import { getServices } from "@/lib/api/services";
 
 export default async function HomePage() {
-  const [countries, { universities: featuredUniversities }] = await Promise.all([
+  const [countries, { universities: featuredUniversities }, services] = await Promise.all([
     getCountries(),
     getUniversities({ featured: true, limit: 3 }),
+    getServices(),
   ]);
   const featured = countries.filter((c) => c.isFeatured);
+  const featuredServices = services.filter((s) => s.isFeatured);
   const introStats = [
     ...(countries.length
       ? [{ value: countries.length, suffix: "", label: "European Countries", icon: "Globe2" }]
       : []),
-    ...intro.stats,
+    ...(services.length
+      ? [{ value: services.length, suffix: "", label: "Core Services", icon: "ClipboardCheck" }]
+      : []),
   ];
 
   return (
@@ -101,18 +106,18 @@ export default async function HomePage() {
 
 
       {/* Services */}
-      <section className="section bg-slate-50">
+      {featuredServices.length > 0 && <section className="section bg-slate-50">
         <div className="container grid items-center gap-12 lg:grid-cols-2">
           <Reveal dir="left">
           <div>
             <SectionHeading eyebrow="CARE" title="Our Services" />
             <div className="grid gap-5 sm:grid-cols-2">
-              {homeServices.map((sv, i) => (
-                <Reveal key={sv.title} dir="up" delay={(i % 2) * 100 + 150}>
+              {featuredServices.map((sv, i) => (
+                <Reveal key={sv._id} dir="up" delay={(i % 2) * 100 + 150}>
                 <div className="card card-accent h-full p-5 pt-6">
-                  <span className="icon-badge"><Icon name={sv.icon} className="h-6 w-6" /></span>
+                  <span className="icon-badge"><Icon name={sv.homeIcon || "ClipboardCheck"} className="h-6 w-6" /></span>
                   <h3 className="mt-4 font-semibold text-slate-900">{sv.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{sv.desc}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600">{sv.description}</p>
                 </div>
                 </Reveal>
               ))}
@@ -126,7 +131,7 @@ export default async function HomePage() {
           </div>
           </Reveal>
         </div>
-      </section>
+      </section>}
 
       <ApplySteps />
 

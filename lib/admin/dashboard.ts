@@ -1,7 +1,8 @@
 import type { DashboardOverview, DashboardStat, Tone } from "./types";
-// FAKE DATA for the dashboard overview.
-// Keep the shape of getDashboardOverview() stable: when the API exists, replace the
-// body with a fetch (e.g. GET /api/v1/dashboard/overview?range=7d) and nothing else changes.
+// FAKE DATA for the parts of the dashboard that have no API yet. Inquiry figures are real:
+// components/admin/dashboard/DashboardView.tsx loads them from GET /inquiry/dashboard.
+// Keep the shape of getDashboardOverview() stable: when more of the API exists, replace the
+// values with fetched ones and nothing else changes.
 
 const stat = (
   key: string,
@@ -12,36 +13,14 @@ const stat = (
   tone: Tone,
 ): DashboardStat => ({ key, label, value, change, icon, tone });
 
-export async function getDashboardOverview(/* { range = "7d" } = {} */): Promise<DashboardOverview> {
+export async function getDashboardOverview(): Promise<DashboardOverview> {
   return {
-    lastUpdated: "Jan 22, 2025, 10:24 AM",
     stats: [
-      stat("total", "Total Inquiries", 1248, 12.4, "Users", "violet"),
-      stat("new", "New Inquiries", 342, 18.6, "UserPlus", "sky"),
-      stat("contacted", "Contacted Inquiries", 628, 10.8, "Phone", "amber"),
-      stat("closed", "Closed Inquiries", 278, 6.5, "CircleCheck", "emerald"),
       stat("universities", "Published Universities", 385, 4.3, "Landmark", "violet"),
       stat("countries", "Active Countries", 28, 0, "Globe", "sky"),
       stat("programs", "Published Programs", 1462, 7.9, "Layers", "rose"),
       stat("articles", "Published Articles", 124, 9.7, "FileText", "indigo"),
     ],
-    trend: [
-      { label: "Jan 16", value: 105 },
-      { label: "Jan 17", value: 138 },
-      { label: "Jan 18", value: 124 },
-      { label: "Jan 19", value: 153 },
-      { label: "Jan 20", value: 127 },
-      { label: "Jan 21", value: 195 },
-      { label: "Jan 22", value: 218 },
-    ],
-    statusBreakdown: {
-      total: 1248,
-      items: [
-        { label: "New", value: 342, color: "#8b5cf6" },
-        { label: "Contacted", value: 628, color: "#60a5fa" },
-        { label: "Closed", value: 278, color: "#fbbf24" },
-      ],
-    },
     quickActions: [
       { label: "Add University", icon: "Landmark", href: "/admin/universities" },
       { label: "Add Country", icon: "Globe", href: "/admin/countries" },
@@ -49,13 +28,6 @@ export async function getDashboardOverview(/* { range = "7d" } = {} */): Promise
       { label: "Manage Inquiries", icon: "Users", href: "/admin/inquiries" },
       { label: "Upload Media", icon: "ImagePlus", href: "/admin/media" },
       { label: "Create Article", icon: "FilePlus", href: "/admin/articles" },
-    ],
-    recentInquiries: [
-      { id: "1", name: "Sara Mahmud", destination: "Canada", program: "MBA (Business Analytics)", counsellor: "Nusrat Jahan", status: "New", date: "Jan 22, 2025" },
-      { id: "2", name: "Rafi Hossain", destination: "UK", program: "BSc in Computer Science", counsellor: "Tanvir Ali", status: "Contacted", date: "Jan 21, 2025" },
-      { id: "3", name: "Nilima Akter", destination: "Australia", program: "Master of Data Science", counsellor: "Nusrat Jahan", status: "Contacted", date: "Jan 21, 2025" },
-      { id: "4", name: "Fahim Islam", destination: "Canada", program: "BBA (Honours)", counsellor: "Arifur Rahman", status: "Closed", date: "Jan 20, 2025" },
-      { id: "5", name: "Tasnim Alam", destination: "Australia", program: "Master of Public Health", counsellor: "Tanvir Ali", status: "New", date: "Jan 20, 2025" },
     ],
     contentUpdates: [
       { text: "University of Toronto updated", time: "Jan 22, 2025, 09:48 AM" },

@@ -65,7 +65,7 @@ export default function ImagePicker({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={src} alt="Image preview" className="h-full w-full object-cover" />
           <div className="absolute inset-x-0 bottom-0 flex flex-wrap items-end justify-between gap-2 bg-gradient-to-t from-slate-950/80 to-transparent p-3 pt-10">
-            <p className="min-w-0 flex-1 truncate text-xs font-medium text-white">
+            <p className="min-w-0 basis-full truncate sm:flex-1 sm:basis-0 text-xs font-medium text-white">
               {fileName ? `${fileName} · uploads when you save` : "Current image"}
             </p>
             <div className="flex gap-2">

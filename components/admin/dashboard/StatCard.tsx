@@ -1,4 +1,4 @@
-import { ArrowUpRight, Minus } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Minus } from "lucide-react";
 import Icon from "@/components/Icon";
 import type { DashboardStat, Tone } from "@/lib/admin/types";
 
@@ -30,9 +30,18 @@ const tones: Record<Tone, { card: string; badge: string }> = {
   },
 };
 
-export default function StatCard({ label, value, change, icon, tone = "violet" }: Omit<DashboardStat, "key">) {
+export default function StatCard({
+  label,
+  value,
+  change,
+  icon,
+  tone = "violet",
+  changeLabel = "vs. previous 7 days",
+}: Omit<DashboardStat, "key"> & { changeLabel?: string }) {
   const t = tones[tone] ?? tones.violet;
   const flat = change === 0;
+  const down = change !== null && change < 0;
+  const ChangeIcon = flat ? Minus : down ? ArrowDownRight : ArrowUpRight;
 
   return (
     <div className={`flex items-center gap-4 rounded-2xl border p-4 ${t.card}`}>
@@ -43,17 +52,24 @@ export default function StatCard({ label, value, change, icon, tone = "violet" }
         <p className="truncate text-sm font-medium text-slate-700 dark:text-slate-300">{label}</p>
         <div className="mt-1 flex items-end justify-between gap-2">
           <span className="text-3xl font-bold text-slate-900 dark:text-slate-100">{value.toLocaleString("en-US")}</span>
-          <span className="text-right text-[11px] text-slate-500 dark:text-slate-400">
-            <span
-              className={`flex items-center justify-end gap-0.5 text-sm font-semibold ${
-                flat ? "text-slate-500 dark:text-slate-400" : "text-emerald-600 dark:text-emerald-400"
-              }`}
-            >
-              {flat ? <Minus className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
-              {change.toFixed(1)}%
+          {/* null: there is nothing earlier to compare with */}
+          {change !== null && (
+            <span className="text-right text-[11px] text-slate-500 dark:text-slate-400">
+              <span
+                className={`flex items-center justify-end gap-0.5 text-sm font-semibold ${
+                  flat
+                    ? "text-slate-500 dark:text-slate-400"
+                    : down
+                      ? "text-rose-600 dark:text-rose-400"
+                      : "text-emerald-600 dark:text-emerald-400"
+                }`}
+              >
+                <ChangeIcon className="h-3.5 w-3.5" />
+                {Math.abs(change).toFixed(1)}%
+              </span>
+              {changeLabel}
             </span>
-            vs. previous 7 days
-          </span>
+          )}
         </div>
       </div>
     </div>

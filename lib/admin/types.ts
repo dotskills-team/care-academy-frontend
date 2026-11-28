@@ -1,5 +1,5 @@
-// Shapes of the admin dashboard payload. When the API exists, these should mirror the
-// response of GET /api/v1/dashboard/overview (or be generated from it).
+// Shapes used by the admin dashboard. Inquiry data has its own types in
+// lib/api/adminInquiries.ts.
 
 export type Tone = "violet" | "sky" | "amber" | "emerald" | "rose" | "indigo";
 
@@ -9,8 +9,8 @@ export interface DashboardStat {
   key: string;
   label: string;
   value: number;
-  /** Percent change vs. the previous period; 0 renders as flat. */
-  change: number;
+  /** Percent change vs. the previous period; 0 renders as flat, null hides it. */
+  change: number | null;
   /** lucide-react icon name, resolved by components/Icon. */
   icon: string;
   tone: Tone;
@@ -33,16 +33,6 @@ export interface QuickAction {
   href: string;
 }
 
-export interface RecentInquiry {
-  id: string;
-  name: string;
-  destination: string;
-  program: string;
-  counsellor: string;
-  status: InquiryStatus;
-  date: string;
-}
-
 /** A line in the dashboard side lists. `color` is a Tailwind bg-* class for the dot. */
 export interface TimedItem {
   text: string;
@@ -51,12 +41,8 @@ export interface TimedItem {
 }
 
 export interface DashboardOverview {
-  lastUpdated: string;
   stats: DashboardStat[];
-  trend: TrendPoint[];
-  statusBreakdown: { total: number; items: StatusSlice[] };
   quickActions: QuickAction[];
-  recentInquiries: RecentInquiry[];
   contentUpdates: TimedItem[];
   deadlines: TimedItem[];
   activity: TimedItem[];

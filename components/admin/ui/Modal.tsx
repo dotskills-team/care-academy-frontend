@@ -32,7 +32,7 @@ export default function Modal({
 
   return (
     <div
-      className={`fixed inset-0 z-[60] grid place-items-center overflow-y-auto p-4 ${
+      className={`fixed inset-0 z-[60] grid place-items-center overflow-y-auto p-2 sm:p-4 ${
         pinned ? "bg-slate-950/60 backdrop-blur-sm" : "bg-slate-900/50"
       }`}
       onMouseDown={(e) => e.target === e.currentTarget && onClose()}
@@ -42,12 +42,12 @@ export default function Modal({
         aria-modal="true"
         aria-label={title}
         className={`w-full ${size} rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900 ${
-          pinned ? "flex max-h-[calc(100vh-2rem)] animate-fade flex-col overflow-hidden shadow-2xl" : "p-5 shadow-xl"
+          pinned ? "flex max-h-[calc(100vh-1rem)] supports-[height:100dvh]:max-h-[calc(100dvh-1rem)] sm:max-h-[calc(100vh-2rem)] sm:supports-[height:100dvh]:max-h-[calc(100dvh-2rem)] animate-fade flex-col overflow-hidden shadow-2xl" : "p-5 shadow-xl"
         }`}
       >
         <div
           className={`flex items-center justify-between gap-3 ${
-            pinned ? "border-b border-slate-100 px-6 py-4 dark:border-slate-800" : "mb-4"
+            pinned ? "border-b border-slate-100 px-4 py-3 sm:px-6 sm:py-4 dark:border-slate-800" : "mb-4"
           }`}
         >
           <div className="flex min-w-0 items-center gap-3">
@@ -75,10 +75,10 @@ export default function Modal({
 
         {pinned ? (
           <>
-            <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50/70 px-4 py-5 sm:px-6 dark:bg-slate-950/40">
+            <div className="min-h-0 flex-1 overflow-y-auto bg-slate-50/70 px-3 py-4 sm:px-6 sm:py-5 dark:bg-slate-950/40">
               {children}
             </div>
-            <div className="border-t border-slate-100 px-4 py-4 sm:px-6 dark:border-slate-800">{footer}</div>
+            <div className="border-t border-slate-100 px-4 py-3 sm:px-6 sm:py-4 dark:border-slate-800">{footer}</div>
           </>
         ) : (
           children

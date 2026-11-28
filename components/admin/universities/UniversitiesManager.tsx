@@ -20,10 +20,10 @@ import { UNIVERSITY_TYPES, universityBadge, type UniversityType } from "@/lib/un
 
 const LIMIT = 10;
 const controlClass =
-  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
+  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
 const cardClass = "rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900";
 const pagerClass =
-  "rounded-lg border border-slate-200 bg-white p-2 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800";
+  "rounded-lg border border-slate-200 bg-white p-2.5 sm:p-2 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800";
 
 // The public badge colours have no dark variants, so the admin has its own
 const typeClass: Record<UniversityType, string> = {
@@ -125,6 +125,45 @@ export default function UniversitiesManager() {
     }
   }
 
+  // Shared by the table rows and the mobile cards
+  function renderActions(u: AdminUniversity, up = false) {
+    if (!isLive(u) && !can("university:update") && !can("university:delete")) return null;
+    return (
+      <Dropdown
+        label={`Actions for ${u.name}`}
+        width="w-52"
+        up={up}
+        buttonClassName="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+        button={<Ellipsis className="h-5 w-5" />}
+      >
+        {can("university:update") && (
+          <>
+            <button type="button" onClick={() => setEditing(u)} className={menuItemClass}>
+              <Pencil className="h-4 w-4" /> Edit
+            </button>
+            <button type="button" onClick={() => toggle(u, "isPublished")} className={menuItemClass}>
+              {u.isPublished ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {u.isPublished ? "Unpublish" : "Publish"}
+            </button>
+            <button type="button" onClick={() => toggle(u, "isFeatured")} className={menuItemClass}>
+              <Star className="h-4 w-4" /> {u.isFeatured ? "Remove from featured" : "Mark as featured"}
+            </button>
+          </>
+        )}
+        {isLive(u) && (
+          <a href={`/universities/${u.slug}`} target="_blank" rel="noreferrer" className={menuItemClass}>
+            <ExternalLink className="h-4 w-4" /> View on website
+          </a>
+        )}
+        {can("university:delete") && (
+          <button type="button" onClick={() => setDeleting(u)} className={`${menuItemClass} !text-rose-600 dark:!text-rose-400`}>
+            <Trash2 className="h-4 w-4" /> Delete
+          </button>
+        )}
+      </Dropdown>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -137,7 +176,7 @@ export default function UniversitiesManager() {
         {can("university:create") && (
           <button
             onClick={() => setEditing("new")}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 sm:w-auto"
           >
             <Plus className="h-4 w-4" /> Add university
           </button>
@@ -146,8 +185,8 @@ export default function UniversitiesManager() {
 
       <UniversityStats />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="relative min-w-[240px] flex-1">
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+        <div className="relative col-span-2 sm:min-w-[240px] sm:flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
@@ -158,19 +197,19 @@ export default function UniversitiesManager() {
             className={`${controlClass} w-full pl-10`}
           />
         </div>
-        <select value={country} onChange={filterBy(setCountry)} aria-label="Filter by country" className={controlClass}>
+        <select value={country} onChange={filterBy(setCountry)} aria-label="Filter by country" className={`${controlClass} min-w-0`}>
           <option value="">All countries</option>
           {countries.data?.countries.map((c) => (
             <option key={c._id} value={c._id}>{c.name}</option>
           ))}
         </select>
-        <select value={type} onChange={filterBy(setType)} aria-label="Filter by type" className={controlClass}>
+        <select value={type} onChange={filterBy(setType)} aria-label="Filter by type" className={`${controlClass} min-w-0`}>
           <option value="">All types</option>
           {UNIVERSITY_TYPES.map((t) => (
             <option key={t} value={t}>{t}</option>
           ))}
         </select>
-        <select value={status} onChange={filterBy(setStatus)} aria-label="Filter by status" className={controlClass}>
+        <select value={status} onChange={filterBy(setStatus)} aria-label="Filter by status" className={`${controlClass} col-span-2 min-w-0`}>
           <option value="">All statuses</option>
           <option value="true">Published</option>
           <option value="false">Draft</option>
@@ -200,7 +239,46 @@ export default function UniversitiesManager() {
         <p className={`py-14 text-center text-sm text-slate-500 dark:text-slate-400 ${cardClass}`}>No universities found.</p>
       ) : (
         <div className={universities.isPlaceholderData ? "opacity-60 transition-opacity" : "transition-opacity"}>
-          <div className={`overflow-x-auto shadow-sm ${cardClass}`}>
+          {/* Cards on small screens, the table from lg up */}
+          <ul className="grid gap-3 sm:grid-cols-2 lg:hidden">
+            {rows.map((u) => (
+              <li key={u._id} className={`min-w-0 p-4 shadow-sm ${cardClass}`}>
+                <div className="flex items-start gap-3">
+                  <span className="grid h-14 w-16 shrink-0 place-items-center overflow-hidden rounded-lg bg-slate-100 text-sm font-bold text-slate-400 dark:bg-slate-800">
+                    {u.image ? (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={assetUrl(u.image)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    ) : (
+                      u.name.charAt(0)
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="break-words font-semibold text-slate-900 dark:text-slate-100">{u.name}</p>
+                    <p className="truncate text-xs text-slate-500 dark:text-slate-400">
+                      {u.city}, {u.country?.name ?? "—"}
+                    </p>
+                  </div>
+                  <div className="-mr-1.5 -mt-1 shrink-0">{renderActions(u)}</div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className={`inline-flex whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold ${universityBadge[u.type]} ${typeClass[u.type]}`}>
+                    {u.type}
+                  </span>
+                  <PublishBadge published={u.isPublished} />
+                  {u.isFeatured && (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> Featured
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 border-t border-slate-100 pt-2 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                  Updated {new Date(u.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className={`hidden overflow-x-auto shadow-sm lg:block ${cardClass}`}>
             <table className="w-full min-w-[820px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
@@ -250,40 +328,7 @@ export default function UniversitiesManager() {
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex justify-end">
-                        {(isLive(u) || can("university:update") || can("university:delete")) && (
-                          <Dropdown
-                            label={`Actions for ${u.name}`}
-                            width="w-52"
-                            up={idx >= rows.length - 2 && rows.length > 3}
-                            buttonClassName="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
-                            button={<Ellipsis className="h-5 w-5" />}
-                          >
-                            {can("university:update") && (
-                              <>
-                                <button type="button" onClick={() => setEditing(u)} className={menuItemClass}>
-                                  <Pencil className="h-4 w-4" /> Edit
-                                </button>
-                                <button type="button" onClick={() => toggle(u, "isPublished")} className={menuItemClass}>
-                                  {u.isPublished ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                                  {u.isPublished ? "Unpublish" : "Publish"}
-                                </button>
-                                <button type="button" onClick={() => toggle(u, "isFeatured")} className={menuItemClass}>
-                                  <Star className="h-4 w-4" /> {u.isFeatured ? "Remove from featured" : "Mark as featured"}
-                                </button>
-                              </>
-                            )}
-                            {isLive(u) && (
-                              <a href={`/universities/${u.slug}`} target="_blank" rel="noreferrer" className={menuItemClass}>
-                                <ExternalLink className="h-4 w-4" /> View on website
-                              </a>
-                            )}
-                            {can("university:delete") && (
-                              <button type="button" onClick={() => setDeleting(u)} className={`${menuItemClass} !text-rose-600 dark:!text-rose-400`}>
-                                <Trash2 className="h-4 w-4" /> Delete
-                              </button>
-                            )}
-                          </Dropdown>
-                        )}
+                        {renderActions(u, idx >= rows.length - 2 && rows.length > 3)}
                       </div>
                     </td>
                   </tr>
@@ -293,9 +338,9 @@ export default function UniversitiesManager() {
           </div>
 
           {meta && meta.totalPage > 1 && (
-            <div className="mt-4 flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+            <div className="mt-4 flex items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-300">
               <span>Page {meta.page} of {meta.totalPage} ({meta.total} universities)</span>
-              <span className="flex gap-2">
+              <span className="flex shrink-0 gap-2">
                 <button onClick={() => setPage((p) => p - 1)} disabled={page <= 1} aria-label="Previous page" className={pagerClass}>
                   <ChevronLeft className="h-4 w-4" />
                 </button>

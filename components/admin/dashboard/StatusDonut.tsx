@@ -3,7 +3,8 @@ import type { StatusSlice } from "@/lib/admin/types";
 
 export default function StatusDonut({ total, items }: { total: number; items: StatusSlice[] }) {
   const R = 52, C = 2 * Math.PI * R;
-  const sum = items.reduce((a, i) => a + i.value, 0);
+  // At least 1, so an empty period shows 0% instead of dividing by zero
+  const sum = Math.max(1, items.reduce((a, i) => a + i.value, 0));
   let offset = 0;
 
   return (
@@ -11,6 +12,8 @@ export default function StatusDonut({ total, items }: { total: number; items: St
       <div className="flex flex-wrap items-center gap-6">
         <div className="relative h-40 w-40 shrink-0">
           <svg viewBox="0 0 140 140" className="h-full w-full -rotate-90" role="img" aria-label="Inquiry status donut chart">
+            {/* The empty ring behind the slices */}
+            <circle cx="70" cy="70" r={R} fill="none" strokeWidth="18" className="stroke-slate-100 dark:stroke-slate-800" />
             {items.map((i) => {
               const len = (i.value / sum) * C;
               const el = (

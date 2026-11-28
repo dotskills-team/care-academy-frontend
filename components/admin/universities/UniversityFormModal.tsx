@@ -165,7 +165,7 @@ export default function UniversityFormModal({ university, nextOrder, onClose }: 
       <p className="text-xs text-slate-500 dark:text-slate-400" aria-live="polite">
         {valid ? "All required fields are filled in." : `Still needed: ${missing.join(", ")}`}
       </p>
-      <div className="flex justify-end gap-2">
+      <div className="flex justify-end gap-2 [&>button]:flex-1 [&>button]:justify-center sm:[&>button]:flex-none">
         <button
           type="button"
           onClick={requestClose}

@@ -13,6 +13,7 @@ export const adminNav: NavGroup[] = [
       { label: "Countries", href: "/admin/countries", icon: "Globe" },
       { label: "Universities", href: "/admin/universities", icon: "Landmark" },
       { label: "Study Programs", href: "/admin/programs", icon: "Layers" },
+      { label: "Services", href: "/admin/services", icon: "BriefcaseBusiness" },
       { label: "Articles", href: "/admin/articles", icon: "FileText" },
     ],
   },

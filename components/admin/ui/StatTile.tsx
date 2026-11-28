@@ -25,16 +25,16 @@ export default function StatTile({ card, total, loading }: { card: StatCardData;
   const Icon = card.icon;
 
   return (
-    <div className={`group relative overflow-hidden rounded-2xl border p-4 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md ${t.card}`}>
+    <div className={`group relative overflow-hidden rounded-2xl border p-3 shadow-sm sm:p-4 transition hover:-translate-y-0.5 hover:shadow-md ${t.card}`}>
       {/* oversized watermark icon */}
       <Icon className={`pointer-events-none absolute -bottom-3 -right-3 h-20 w-20 opacity-[0.07] ${t.text}`} aria-hidden="true" />
 
-      <div className="relative flex items-center gap-3">
+      <div className="relative flex flex-col items-start gap-2 sm:flex-row sm:items-center sm:gap-3">
         <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${t.chip}`}>
           <Icon className="h-5 w-5" />
         </span>
-        <div className="min-w-0">
-          <p className="truncate text-sm font-medium text-slate-600 dark:text-slate-300">{card.label}</p>
+        <div className="w-full min-w-0 sm:w-auto">
+          <p className="text-sm font-medium leading-snug text-slate-600 sm:truncate dark:text-slate-300">{card.label}</p>
           <p className="text-[11px] text-slate-400 dark:text-slate-500">{card.hint}</p>
         </div>
       </div>

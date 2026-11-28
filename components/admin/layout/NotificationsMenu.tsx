@@ -13,7 +13,7 @@ export default function NotificationsMenu() {
   return (
     <Dropdown
       label={`Notifications${unread ? ` (${unread} unread)` : ""}`}
-      width="w-80"
+      width="w-80 max-sm:!fixed max-sm:!inset-x-3 max-sm:!top-14 max-sm:!mt-1 max-sm:!w-auto"
       closeOnClick={false}
       buttonClassName="relative grid h-9 w-9 place-items-center rounded-lg text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
       button={

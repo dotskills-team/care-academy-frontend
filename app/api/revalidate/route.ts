@@ -3,9 +3,11 @@ import { revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { COUNTRIES_TAG } from "@/lib/api/countries";
 import { UNIVERSITIES_TAG } from "@/lib/api/universities";
+import { PROGRAMS_TAG } from "@/lib/api/programs";
+import { SERVICES_TAG } from "@/lib/api/services";
 
 // Called by the API after content changes, so the public pages update at once.
-const ALLOWED_TAGS: string[] = [COUNTRIES_TAG, UNIVERSITIES_TAG];
+const ALLOWED_TAGS: string[] = [COUNTRIES_TAG, UNIVERSITIES_TAG, PROGRAMS_TAG, SERVICES_TAG];
 
 // Compare digests so the check takes the same time whatever the input looks like
 const digest = (value: string) => createHash("sha256").update(value).digest();

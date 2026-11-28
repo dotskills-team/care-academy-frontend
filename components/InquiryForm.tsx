@@ -3,21 +3,24 @@
 import { useState } from "react";
 import {
   User, Phone, Mail, BookOpen, GraduationCap, Languages, CalendarDays,
-  Send, CheckCircle2, MessageSquareText,
+  Send, CheckCircle2, MessageSquareText, LoaderCircle,
 } from "lucide-react";
 import Flag from "@/components/Flag";
+import { api } from "@/lib/api/client";
+import { ApiError } from "@/lib/api/types";
 import type { Country } from "@/lib/api/countries";
 
 type FormState = {
   name: string; phone: string; email: string; countries: string[]; level: string; program: string;
   education: string; english: string; intake: string; message: string; consent: boolean;
+  website: string; // honeypot: stays empty for real visitors
 };
 
 const levels = ["Foundation", "Undergraduate", "Master's", "PhD / Research", "Diploma"];
 
 const empty: FormState = {
   name: "", phone: "", email: "", countries: [], level: "", program: "",
-  education: "", english: "", intake: "", message: "", consent: false,
+  education: "", english: "", intake: "", message: "", consent: false, website: "",
 };
 
 const base =
@@ -31,6 +34,8 @@ type Props = {
 export default function InquiryForm({ compact, countryOptions }: Props) {
   const [sent, setSent] = useState(false);
   const [form, setForm] = useState(empty);
+  const [sending, setSending] = useState(false);
+  const [error, setError] = useState("");
 
   const update = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
     const { name, value, type } = e.target;
@@ -46,13 +51,22 @@ export default function InquiryForm({ compact, countryOptions }: Props) {
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: connect to Express API — POST /api/inquiries
-    // await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/inquiries`, {
-    //   method: "POST",
-    //   headers: { "Content-Type": "application/json" },
-    //   body: JSON.stringify(form),
-    // });
-    setSent(true);
+    if (sending) return;
+    setSending(true);
+    setError("");
+    try {
+      const { program, ...fields } = form;
+      await api.post("/inquiry", { ...fields, subject: program, source: window.location.pathname });
+      setSent(true);
+    } catch (err) {
+      // What was typed stays in the form, so the visitor can try again
+      const detail = err instanceof ApiError ? err.errorSources[0] : undefined;
+      setError(
+        detail?.message ?? (err instanceof Error ? err.message : "Could not send your inquiry. Please try again."),
+      );
+    } finally {
+      setSending(false);
+    }
   };
 
   if (sent) {
@@ -81,17 +95,17 @@ export default function InquiryForm({ compact, countryOptions }: Props) {
       <div className="grid gap-3">
         <div className="grid gap-3 sm:grid-cols-2">
           <Field icon={User} label="Full Name" required>
-            <input name="name" value={form.name} onChange={update} required placeholder="Your full name" className={`${base} pl-9`} />
+            <input name="name" value={form.name} onChange={update} required minLength={2} maxLength={80} placeholder="Your full name" className={`${base} pl-9`} />
           </Field>
           <Field icon={Phone} label="Phone / WhatsApp" required>
-            <input name="phone" type="tel" value={form.phone} onChange={update} required placeholder="01XXXXXXXXX" className={`${base} pl-9`} />
+            <input name="phone" type="tel" value={form.phone} onChange={update} required minLength={7} maxLength={25} placeholder="01XXXXXXXXX" className={`${base} pl-9`} />
           </Field>
           <Field icon={Mail} label="Email">
-            <input name="email" type="email" value={form.email} onChange={update} placeholder="you@example.com" className={`${base} pl-9`} />
+            <input name="email" type="email" value={form.email} onChange={update} maxLength={120} placeholder="you@example.com" className={`${base} pl-9`} />
           </Field>
           {!compact && (
             <Field icon={BookOpen} label="Subject of interest">
-              <input name="program" value={form.program} onChange={update} placeholder="e.g. Computer Science" className={`${base} pl-9`} />
+              <input name="program" value={form.program} onChange={update} maxLength={120} placeholder="e.g. Computer Science" className={`${base} pl-9`} />
             </Field>
           )}
         </div>
@@ -163,7 +177,7 @@ export default function InquiryForm({ compact, countryOptions }: Props) {
 
         <Field icon={MessageSquareText} label="Message" top>
           <textarea
-            name="message" rows={2} value={form.message} onChange={update}
+            name="message" rows={2} value={form.message} onChange={update} maxLength={2000}
             placeholder="Tell us about your study goals..." className={`${base} resize-none pl-9`}
           />
         </Field>
@@ -174,8 +188,24 @@ export default function InquiryForm({ compact, countryOptions }: Props) {
           I agree to be contacted by CARE Consultancy counsellors about my inquiry.
         </label>
 
-        <button type="submit" className="btn-primary w-full py-2.5">
-          Submit Inquiry <Send className="h-4 w-4" />
+        {/* Honeypot for bots: off screen and out of the tab order */}
+        <div className="absolute -left-[9999px]" aria-hidden="true">
+          <label>
+            Leave this field empty
+            <input name="website" value={form.website} onChange={update} tabIndex={-1} autoComplete="off" />
+          </label>
+        </div>
+
+        {error && (
+          <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-xs text-red-700">{error}</p>
+        )}
+
+        <button type="submit" disabled={sending} className="btn-primary w-full py-2.5 disabled:opacity-70">
+          {sending ? (
+            <>Sending… <LoaderCircle className="h-4 w-4 animate-spin" /></>
+          ) : (
+            <>Submit Inquiry <Send className="h-4 w-4" /></>
+          )}
         </button>
       </div>
     </form>

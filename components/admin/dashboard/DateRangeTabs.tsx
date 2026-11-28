@@ -3,8 +3,9 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import Dropdown from "@/components/admin/layout/Dropdown";
+import { presetRange, todayInDhaka, type DateRange, type RangeKey } from "@/lib/admin/dateRange";
 
-const ranges = [
+const ranges: { key: Exclude<RangeKey, "custom">; label: string }[] = [
   { key: "today", label: "Today" },
   { key: "7d", label: "Last 7 days" },
   { key: "30d", label: "Last 30 days" },
@@ -15,9 +16,13 @@ const ranges = [
 const dateInput =
   "w-full rounded-lg border border-slate-200 bg-transparent px-2 py-1.5 text-sm text-slate-800 dark:border-slate-700 dark:text-slate-200 dark:[color-scheme:dark]";
 
-// TODO(api): lift into the URL (?range=7d or ?from=&to=) so the server component can refetch.
-export default function DateRangeTabs() {
-  const [active, setActive] = useState("7d");
+export default function DateRangeTabs({
+  value,
+  onChange,
+}: {
+  value: DateRange;
+  onChange: (range: DateRange) => void;
+}) {
   const [from, setFrom] = useState("");
   const [to, setTo] = useState("");
 
@@ -26,9 +31,10 @@ export default function DateRangeTabs() {
       {ranges.map((r) => (
         <button
           key={r.key}
-          onClick={() => setActive(r.key)}
+          onClick={() => onChange(presetRange(r.key))}
+          aria-pressed={value.key === r.key}
           className={`rounded-lg px-4 py-1.5 font-medium transition ${
-            active === r.key
+            value.key === r.key
               ? "bg-indigo-600 text-white"
               : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
           }`}
@@ -42,7 +48,7 @@ export default function DateRangeTabs() {
         align="left"
         closeOnClick={false}
         buttonClassName={`inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 font-medium transition ${
-          active === "custom"
+          value.key === "custom"
             ? "bg-indigo-600 text-white"
             : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
         }`}
@@ -55,16 +61,16 @@ export default function DateRangeTabs() {
         <div className="space-y-3 p-2">
           <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
             From
-            <input type="date" value={from} onChange={(e) => setFrom(e.target.value)} className={`${dateInput} mt-1`} />
+            <input type="date" value={from} max={to || todayInDhaka()} onChange={(e) => setFrom(e.target.value)} className={`${dateInput} mt-1`} />
           </label>
           <label className="block text-xs font-semibold text-slate-600 dark:text-slate-400">
             To
-            <input type="date" value={to} min={from || undefined} onChange={(e) => setTo(e.target.value)} className={`${dateInput} mt-1`} />
+            <input type="date" value={to} min={from || undefined} max={todayInDhaka()} onChange={(e) => setTo(e.target.value)} className={`${dateInput} mt-1`} />
           </label>
           <button
             type="button"
-            disabled={!from || !to}
-            onClick={() => setActive("custom")}
+            disabled={!from || !to || from > to}
+            onClick={() => onChange({ key: "custom", from, to })}
             className="w-full rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
           >
             Apply

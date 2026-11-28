@@ -19,7 +19,7 @@ export default function UserStats() {
   ];
 
   return (
-    <section className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5" aria-label="User statistics">
+    <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-5" aria-label="User statistics">
       {cards.map((c) => (
         <StatTile key={c.label} card={c} total={s?.total ?? 0} loading={isPending} />
       ))}

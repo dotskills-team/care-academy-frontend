@@ -19,10 +19,10 @@ import type { AdminCountry } from "@/lib/api/adminCountries";
 
 const LIMIT = 10;
 const controlClass =
-  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
+  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
 const cardClass = "rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900";
 const pagerClass =
-  "rounded-lg border border-slate-200 bg-white p-2 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800";
+  "rounded-lg border border-slate-200 bg-white p-2.5 sm:p-2 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800";
 
 function PublishBadge({ published }: { published: boolean }) {
   return (
@@ -103,6 +103,45 @@ export default function CountriesManager() {
     }
   }
 
+  // Shared by the table rows and the mobile cards
+  function renderActions(c: AdminCountry, up = false) {
+    if (!c.isPublished && !can("country:update") && !can("country:delete")) return null;
+    return (
+      <Dropdown
+        label={`Actions for ${c.name}`}
+        width="w-52"
+        up={up}
+        buttonClassName="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
+        button={<Ellipsis className="h-5 w-5" />}
+      >
+        {can("country:update") && (
+          <>
+            <button type="button" onClick={() => setEditing(c)} className={menuItemClass}>
+              <Pencil className="h-4 w-4" /> Edit
+            </button>
+            <button type="button" onClick={() => toggle(c, "isPublished")} className={menuItemClass}>
+              {c.isPublished ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+              {c.isPublished ? "Unpublish" : "Publish"}
+            </button>
+            <button type="button" onClick={() => toggle(c, "isFeatured")} className={menuItemClass}>
+              <Star className="h-4 w-4" /> {c.isFeatured ? "Remove from featured" : "Mark as featured"}
+            </button>
+          </>
+        )}
+        {c.isPublished && (
+          <a href={`/destinations/${c.slug}`} target="_blank" rel="noreferrer" className={menuItemClass}>
+            <ExternalLink className="h-4 w-4" /> View on website
+          </a>
+        )}
+        {can("country:delete") && (
+          <button type="button" onClick={() => setDeleting(c)} className={`${menuItemClass} !text-rose-600 dark:!text-rose-400`}>
+            <Trash2 className="h-4 w-4" /> Delete
+          </button>
+        )}
+      </Dropdown>
+    );
+  }
+
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-start justify-between gap-3">
@@ -115,7 +154,7 @@ export default function CountriesManager() {
         {can("country:create") && (
           <button
             onClick={() => setEditing("new")}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 sm:w-auto"
           >
             <Plus className="h-4 w-4" /> Add country
           </button>
@@ -124,8 +163,8 @@ export default function CountriesManager() {
 
       <CountryStats />
 
-      <div className="flex flex-wrap items-center gap-3">
-        <div className="relative min-w-[240px] flex-1">
+      <div className="grid grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center">
+        <div className="relative col-span-2 sm:min-w-[240px] sm:flex-1">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
           <input
             value={search}
@@ -143,7 +182,7 @@ export default function CountriesManager() {
             setPage(1);
           }}
           aria-label="Filter by status"
-          className={controlClass}
+          className={`${controlClass} col-span-2 min-w-0`}
         >
           <option value="">All statuses</option>
           <option value="true">Published</option>
@@ -174,7 +213,45 @@ export default function CountriesManager() {
         <p className={`py-14 text-center text-sm text-slate-500 dark:text-slate-400 ${cardClass}`}>No countries found.</p>
       ) : (
         <div className={countries.isPlaceholderData ? "opacity-60 transition-opacity" : "transition-opacity"}>
-          <div className={`overflow-x-auto shadow-sm ${cardClass}`}>
+          {/* Cards on small screens, the table from lg up */}
+          <ul className="grid gap-3 sm:grid-cols-2 lg:hidden">
+            {rows.map((c) => (
+              <li key={c._id} className={`min-w-0 p-4 shadow-sm ${cardClass}`}>
+                <div className="flex items-start gap-3">
+                  <span className="h-14 w-16 shrink-0 overflow-hidden rounded-lg bg-slate-100 dark:bg-slate-800">
+                    {c.image && (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img src={assetUrl(c.image)} alt="" loading="lazy" className="h-full w-full object-cover" />
+                    )}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100">
+                      <Flag code={c.code} name={c.name} className="h-3.5 w-5 shrink-0" />
+                      <span className="min-w-0 break-words">{c.name}</span>
+                    </p>
+                    <p className="truncate text-xs text-slate-500 dark:text-slate-400">/destinations/{c.slug}</p>
+                  </div>
+                  <div className="-mr-1.5 -mt-1 shrink-0">{renderActions(c)}</div>
+                </div>
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <PublishBadge published={c.isPublished} />
+                  {c.isFeatured && (
+                    <span className="inline-flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-slate-300">
+                      <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-400" /> Featured
+                    </span>
+                  )}
+                </div>
+                <p className="mt-3 flex flex-wrap justify-between gap-x-3 border-t border-slate-100 pt-2 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">
+                  <span>Order {c.order}</span>
+                  <span>
+                    Updated {new Date(c.updatedAt).toLocaleDateString(undefined, { day: "numeric", month: "short", year: "numeric" })}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+
+          <div className={`hidden overflow-x-auto shadow-sm lg:block ${cardClass}`}>
             <table className="w-full min-w-[720px] text-left text-sm">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-800/40 dark:text-slate-400">
@@ -218,40 +295,7 @@ export default function CountriesManager() {
                     </td>
                     <td className="px-5 py-3.5">
                       <div className="flex justify-end">
-                        {(c.isPublished || can("country:update") || can("country:delete")) && (
-                          <Dropdown
-                            label={`Actions for ${c.name}`}
-                            width="w-52"
-                            up={idx >= rows.length - 2 && rows.length > 3}
-                            buttonClassName="rounded-lg p-1.5 text-slate-500 transition hover:bg-slate-100 hover:text-slate-800 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-100"
-                            button={<Ellipsis className="h-5 w-5" />}
-                          >
-                            {can("country:update") && (
-                              <>
-                                <button type="button" onClick={() => setEditing(c)} className={menuItemClass}>
-                                  <Pencil className="h-4 w-4" /> Edit
-                                </button>
-                                <button type="button" onClick={() => toggle(c, "isPublished")} className={menuItemClass}>
-                                  {c.isPublished ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
-                                  {c.isPublished ? "Unpublish" : "Publish"}
-                                </button>
-                                <button type="button" onClick={() => toggle(c, "isFeatured")} className={menuItemClass}>
-                                  <Star className="h-4 w-4" /> {c.isFeatured ? "Remove from featured" : "Mark as featured"}
-                                </button>
-                              </>
-                            )}
-                            {c.isPublished && (
-                              <a href={`/destinations/${c.slug}`} target="_blank" rel="noreferrer" className={menuItemClass}>
-                                <ExternalLink className="h-4 w-4" /> View on website
-                              </a>
-                            )}
-                            {can("country:delete") && (
-                              <button type="button" onClick={() => setDeleting(c)} className={`${menuItemClass} !text-rose-600 dark:!text-rose-400`}>
-                                <Trash2 className="h-4 w-4" /> Delete
-                              </button>
-                            )}
-                          </Dropdown>
-                        )}
+                        {renderActions(c, idx >= rows.length - 2 && rows.length > 3)}
                       </div>
                     </td>
                   </tr>
@@ -261,9 +305,9 @@ export default function CountriesManager() {
           </div>
 
           {meta && meta.totalPage > 1 && (
-            <div className="mt-4 flex items-center justify-between text-sm text-slate-600 dark:text-slate-300">
+            <div className="mt-4 flex items-center justify-between gap-3 text-sm text-slate-600 dark:text-slate-300">
               <span>Page {meta.page} of {meta.totalPage} ({meta.total} countries)</span>
-              <span className="flex gap-2">
+              <span className="flex shrink-0 gap-2">
                 <button onClick={() => setPage((p) => p - 1)} disabled={page <= 1} aria-label="Previous page" className={pagerClass}>
                   <ChevronLeft className="h-4 w-4" />
                 </button>
