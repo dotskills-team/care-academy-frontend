@@ -1,7 +1,7 @@
 // =============================================================
 // CARE Consultancy — site content.
 // Items marked TBC are pending from the client (country details,
-// partner universities, testimonials, team). Replace before launch.
+// partner universities). Replace before launch.
 // In production this data should come from the Express API.
 // =============================================================
 
@@ -45,21 +45,3 @@ export const stats = [
   { value: "Dhaka", label: "Based in Bangladesh" },
 ];
 
-// Pending from client. Pages render an empty-state when these are [].
-export type Scholarship = { name: string; country: string; amount: string; level: string };
-export type Testimonial = { name: string; course: string; quote: string; image: string };
-export type Intake = { month: string; countries: string; note: string };
-export type Resource = { type: string; title: string; desc: string };
-
-export const scholarships: Scholarship[] = [];
-export const testimonials: Testimonial[] = [];
-export const intakes: Intake[] = [];
-export const resources: Resource[] = [];
-
-export const faqs = [
-  { q: "Which countries can you help me apply to?", a: "We are launching with Sweden, Spain, Malta, Finland, the Netherlands, Italy and Romania. Visit the Destinations page for details." },
-  { q: "What services does CARE Consultancy provide?", a: "University and course selection, application, admission, documentation, visa and air ticket support, post-arrival support, scholarship opportunities and career & PR pathway guidance." },
-  { q: "Do I need IELTS to apply?", a: "Requirements vary by university and country. Some accept alternatives or offer waivers; we advise based on your chosen programme." },
-  { q: "Can you help with scholarships?", a: "Yes. We help you identify and apply for scholarships you may qualify for." },
-  { q: "How do I get started?", a: "Fill in the inquiry form, call or WhatsApp us, and a counsellor will contact you with the next steps." },
-];

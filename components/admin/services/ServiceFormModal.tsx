@@ -25,10 +25,10 @@ const PROVIDERS: { value: ServiceProvider; title: string; text: string; Provider
 ];
 
 const pickClass = (selected: boolean) =>
-  `grid h-10 w-10 place-items-center rounded-lg border transition focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 ${
+  `grid h-10 w-10 place-items-center rounded-lg border transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 ${
     selected
-      ? "border-indigo-500 bg-indigo-50 text-indigo-600 dark:bg-indigo-500/10 dark:text-indigo-300"
-      : "border-slate-200 text-slate-600 hover:border-indigo-300 dark:border-slate-700 dark:text-slate-300"
+      ? "border-brand-500 bg-brand-50 text-brand-600 dark:bg-brand-500/10 dark:text-brand-300"
+      : "border-slate-200 text-slate-600 hover:border-brand-300 dark:border-slate-700 dark:text-slate-300"
   }`;
 
 interface Props {
@@ -124,7 +124,7 @@ export default function ServiceFormModal({ service, onClose }: Props) {
           type="submit"
           form={FORM_ID}
           disabled={busy || !valid}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:from-brand-500 hover:to-brand-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
           {busy && <LoaderCircle className="h-4 w-4 animate-spin" />}
           {busy ? "Saving…" : isNew ? "Add service" : "Save changes"}
@@ -159,13 +159,13 @@ export default function ServiceFormModal({ service, onClose }: Props) {
                   type="button"
                   aria-pressed={form.deliveredBy === value}
                   onClick={() => set("deliveredBy", value)}
-                  className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 ${
+                  className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 ${
                     form.deliveredBy === value
-                      ? "border-indigo-500 bg-indigo-50/60 dark:border-indigo-500/60 dark:bg-indigo-500/10"
+                      ? "border-brand-500 bg-brand-50/60 dark:border-brand-500/60 dark:bg-brand-500/10"
                       : "border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600"
                   }`}
                 >
-                  <ProviderIcon className={`h-5 w-5 shrink-0 ${form.deliveredBy === value ? "text-indigo-600 dark:text-indigo-300" : "text-slate-400"}`} />
+                  <ProviderIcon className={`h-5 w-5 shrink-0 ${form.deliveredBy === value ? "text-brand-600 dark:text-brand-300" : "text-slate-400"}`} />
                   <span>
                     <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</span>
                     <span className="block text-xs text-slate-500 dark:text-slate-400">{text}</span>

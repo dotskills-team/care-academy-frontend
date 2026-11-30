@@ -42,4 +42,3 @@ export const applySteps = [
 ];
 
 export const stories = [];
-export const partners = [];

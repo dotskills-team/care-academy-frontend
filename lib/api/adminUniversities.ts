@@ -52,9 +52,27 @@ export type UniversityPayload = Partial<
 > & {
   /** Country id */
   country?: string;
-  /** Removes the current image. A new one is passed as a File instead. */
-  image?: "";
+  /** "" removes the image; a URL picks one from the media library. A new upload is passed as a File. */
+  image?: string;
 };
+
+export interface UniversityImportRow {
+  /** Line in the CSV file */
+  line: number;
+  name: string;
+  /** As written in the file */
+  country: string;
+  action: "create" | "update" | "error";
+  errors: string[];
+}
+
+/** POST /university/import */
+export interface UniversityImportResult {
+  /** false after a preview, and when any row has an error */
+  imported: boolean;
+  summary: Record<UniversityImportRow["action"], number>;
+  rows: UniversityImportRow[];
+}
 
 function toQuery(p: UniversityListParams) {
   const q = new URLSearchParams({ page: String(p.page), limit: String(p.limit), sort: "order name" });
@@ -76,4 +94,7 @@ export const adminUniversitiesApi = {
   update: (id: string, payload: UniversityPayload, imageFile?: File) =>
     api.patch<unknown>(`/university/${id}`, toMultipart(payload, imageFile)),
   remove: (id: string) => api.delete<unknown>(`/university/${id}`),
+  /** With dryRun the file is only checked */
+  importCsv: (csv: string, dryRun: boolean) =>
+    api.post<UniversityImportResult>("/university/import", { csv, dryRun }),
 };

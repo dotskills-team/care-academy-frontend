@@ -23,7 +23,7 @@ export default function Panel({
       <header className="mb-4 flex items-start justify-between gap-3">
         <div>
           <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-slate-100">
-            {icon && <Icon name={icon} className="h-[18px] w-[18px] text-indigo-600 dark:text-indigo-400" />}
+            {icon && <Icon name={icon} className="h-[18px] w-[18px] text-brand-600 dark:text-brand-400" />}
             {title}
           </h2>
           {subtitle && <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{subtitle}</p>}

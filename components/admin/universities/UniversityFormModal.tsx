@@ -99,6 +99,12 @@ export default function UniversityFormModal({ university, nextOrder, onClose }: 
     }
   }
 
+  // A library image replaces any file that was waiting to upload
+  function chooseImage(url: string) {
+    setImageFile(null);
+    set("image", url);
+  }
+
   // First drops a newly picked file; otherwise marks the saved image for removal
   function removeImage() {
     if (imageFile) setImageFile(null);
@@ -132,8 +138,8 @@ export default function UniversityFormModal({ university, nextOrder, onClose }: 
       isFeatured: form.isFeatured,
       isPublished: form.isPublished,
     };
-    // The saved image is kept unless it was removed or a new file replaces it
-    if (!imageFile && initial.image && !form.image) payload.image = "";
+    // Sent only when changed: "" removes the image, a URL picks one from the library
+    if (!imageFile && form.image !== initial.image) payload.image = form.image;
 
     try {
       if (isNew) {
@@ -178,7 +184,7 @@ export default function UniversityFormModal({ university, nextOrder, onClose }: 
           type="submit"
           form={FORM_ID}
           disabled={busy || !valid}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:from-brand-500 hover:to-brand-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
           {busy && <LoaderCircle className="h-4 w-4 animate-spin" />}
           {busy ? "Saving…" : isNew ? "Add university" : "Save changes"}
@@ -267,6 +273,7 @@ export default function UniversityFormModal({ university, nextOrder, onClose }: 
             disabled={busy}
             error={fieldError("image")}
             onPick={pickImage}
+            onChoose={chooseImage}
             onRemove={removeImage}
           />
         </Section>

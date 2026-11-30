@@ -18,7 +18,7 @@ export default function UserMenu() {
       buttonClassName="flex items-center gap-2.5 rounded-lg p-1 pr-2 transition hover:bg-slate-100 dark:hover:bg-slate-800"
       button={
         <>
-          <span className="grid h-9 w-9 place-items-center rounded-full bg-indigo-100 text-sm font-semibold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+          <span className="grid h-9 w-9 place-items-center rounded-full bg-brand-100 text-sm font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
             {initials(user.name)}
           </span>
           <span className="hidden text-left leading-tight sm:block">

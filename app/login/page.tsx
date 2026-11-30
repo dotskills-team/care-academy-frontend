@@ -1,7 +1,8 @@
 import { Suspense } from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, FileText, GraduationCap, Inbox, ShieldCheck, TrendingUp, Users } from "lucide-react";
+import { ArrowLeft, FileText, Inbox, ShieldCheck, TrendingUp, Users } from "lucide-react";
+import Logo from "@/components/Logo";
 import LoginForm from "@/components/admin/auth/LoginForm";
 
 export const metadata: Metadata = { title: "Sign in" };
@@ -20,10 +21,10 @@ export default function LoginPage() {
   return (
     <div className="grid min-h-screen lg:grid-cols-[1.05fr_1fr]">
       {/* ───────── Brand panel ───────── */}
-      <aside className="relative hidden flex-col justify-between overflow-hidden bg-[#070d2b] p-12 text-white lg:flex">
+      <aside className="relative hidden flex-col justify-between overflow-hidden bg-brand-900 p-12 text-white lg:flex">
         {/* Background: glow blobs + fine grid, faded toward the edges */}
-        <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-indigo-600/40 blur-[110px]" />
-        <div className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-violet-600/30 blur-[120px]" />
+        <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-brand-600/40 blur-[110px]" />
+        <div className="pointer-events-none absolute -bottom-40 -right-24 h-[28rem] w-[28rem] rounded-full bg-accent-600/30 blur-[120px]" />
         <div
           className="pointer-events-none absolute inset-0 opacity-[0.07]"
           style={{
@@ -35,20 +36,14 @@ export default function LoginPage() {
           }}
         />
 
-        <div className="relative flex items-center gap-3">
-          <span className="grid h-11 w-11 place-items-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur">
-            <GraduationCap className="h-6 w-6" />
-          </span>
-          <span className="leading-tight">
-            <span className="block text-lg font-bold tracking-tight">CARE Academy</span>
-            <span className="block text-[11px] uppercase tracking-[0.14em] text-indigo-200/70">Admin Console</span>
-          </span>
+        <div className="relative">
+          <Logo className="h-14 w-auto" colorClass="text-white" />
         </div>
 
         <div className="relative max-w-md">
           <h2 className="text-4xl font-bold leading-[1.15] tracking-tight">
             Run your consultancy with{" "}
-            <span className="bg-gradient-to-r from-indigo-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-accent-300 via-accent-400 to-accent-500 bg-clip-text text-transparent">
               clarity and speed.
             </span>
           </h2>
@@ -59,7 +54,7 @@ export default function LoginPage() {
           <ul className="mt-9 space-y-5">
             {features.map(({ icon: Icon, title, text }) => (
               <li key={title} className="flex items-start gap-4">
-                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-indigo-200 ring-1 ring-white/10">
+                <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white/[0.07] text-brand-200 ring-1 ring-white/10">
                   <Icon className="h-5 w-5" />
                 </span>
                 <span>
@@ -85,8 +80,8 @@ export default function LoginPage() {
             <svg viewBox="0 0 126 44" className="mt-3 h-10 w-full">
               <defs>
                 <linearGradient id="loginSpark" x1="0" x2="1">
-                  <stop offset="0%" stopColor="#818cf8" />
-                  <stop offset="100%" stopColor="#e879f9" />
+                  <stop offset="0%" stopColor="#4fa3e0" />
+                  <stop offset="100%" stopColor="#E5A912" />
                 </linearGradient>
               </defs>
               <path d={sparkline} fill="none" stroke="url(#loginSpark)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -97,19 +92,16 @@ export default function LoginPage() {
 
       {/* ───────── Form panel ───────── */}
       <main className="relative flex items-center justify-center overflow-hidden bg-slate-50 px-5 py-10 dark:bg-slate-950 sm:px-10">
-        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-indigo-400/20 blur-[100px] dark:bg-indigo-600/20" />
-        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-violet-400/15 blur-[100px] dark:bg-violet-600/15" />
+        <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-brand-400/20 blur-[100px] dark:bg-brand-600/20" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 h-80 w-80 rounded-full bg-accent-400/15 blur-[100px] dark:bg-accent-600/15" />
 
         <div className="animate-fade relative w-full max-w-[26rem]">
-          <div className="mb-7 flex items-center gap-2.5 text-slate-900 dark:text-slate-100 lg:hidden">
-            <span className="grid h-10 w-10 place-items-center rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30">
-              <GraduationCap className="h-5 w-5" />
-            </span>
-            <span className="text-lg font-bold tracking-tight">CARE Academy</span>
+          <div className="mb-7 lg:hidden">
+            <Logo className="h-12 w-auto max-w-full" colorClass="text-[#12306a] dark:text-white" />
           </div>
 
-          <div className="rounded-3xl border border-white/60 bg-white/80 p-8 shadow-[0_24px_60px_-20px_rgba(49,46,129,0.25)] ring-1 ring-slate-900/5 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-black/40 dark:ring-white/5 sm:p-9">
-            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-600/30">
+          <div className="rounded-3xl border border-white/60 bg-white/80 p-8 shadow-[0_24px_60px_-20px_rgba(12,33,80,0.25)] ring-1 ring-slate-900/5 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-black/40 dark:ring-white/5 sm:p-9">
+            <span className="grid h-12 w-12 place-items-center rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 text-white shadow-lg shadow-brand-600/30">
               <ShieldCheck className="h-6 w-6" />
             </span>
             <h1 className="mt-5 text-[1.65rem] font-bold tracking-tight text-slate-900 dark:text-white">Welcome back</h1>

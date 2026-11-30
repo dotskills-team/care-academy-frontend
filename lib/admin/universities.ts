@@ -41,3 +41,7 @@ export const useUpdateUniversity = () =>
     adminUniversitiesApi.update(id, payload, imageFile),
   );
 export const useDeleteUniversity = () => useUniversityMutation((id: string) => adminUniversitiesApi.remove(id));
+export const useImportUniversities = () =>
+  useUniversityMutation(({ csv, dryRun }: { csv: string; dryRun: boolean }) =>
+    adminUniversitiesApi.importCsv(csv, dryRun),
+  );

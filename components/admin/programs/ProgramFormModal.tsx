@@ -112,7 +112,7 @@ export default function ProgramFormModal({ program, defaultKind, onClose }: Prop
           type="submit"
           form={FORM_ID}
           disabled={busy || !valid}
-          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:from-indigo-500 hover:to-violet-500 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
+          className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/25 transition hover:from-brand-500 hover:to-brand-600 disabled:cursor-not-allowed disabled:opacity-50 disabled:shadow-none"
         >
           {busy && <LoaderCircle className="h-4 w-4 animate-spin" />}
           {busy ? "Saving…" : isNew ? "Add entry" : "Save changes"}
@@ -142,13 +142,13 @@ export default function ProgramFormModal({ program, defaultKind, onClose }: Prop
                     type="button"
                     aria-pressed={form.kind === value}
                     onClick={() => set("kind", value)}
-                    className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 ${
+                    className={`flex items-center gap-3 rounded-xl border p-3.5 text-left transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 ${
                       form.kind === value
-                        ? "border-indigo-500 bg-indigo-50/60 dark:border-indigo-500/60 dark:bg-indigo-500/10"
+                        ? "border-brand-500 bg-brand-50/60 dark:border-brand-500/60 dark:bg-brand-500/10"
                         : "border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600"
                     }`}
                   >
-                    <Icon className={`h-5 w-5 shrink-0 ${form.kind === value ? "text-indigo-600 dark:text-indigo-300" : "text-slate-400"}`} />
+                    <Icon className={`h-5 w-5 shrink-0 ${form.kind === value ? "text-brand-600 dark:text-brand-300" : "text-slate-400"}`} />
                     <span>
                       <span className="block text-sm font-semibold text-slate-800 dark:text-slate-100">{title}</span>
                       <span className="block text-xs text-slate-500 dark:text-slate-400">{text}</span>
@@ -202,10 +202,10 @@ export default function ProgramFormModal({ program, defaultKind, onClose }: Prop
                     aria-label={`Use ${icon} as the icon`}
                     aria-pressed={form.icon === icon}
                     onClick={() => set("icon", icon)}
-                    className={`grid h-10 w-10 place-items-center rounded-lg border text-xl transition focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 ${
+                    className={`grid h-10 w-10 place-items-center rounded-lg border text-xl transition focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 ${
                       form.icon === icon
-                        ? "border-indigo-500 bg-indigo-50 dark:bg-indigo-500/10"
-                        : "border-slate-200 hover:border-indigo-300 dark:border-slate-700"
+                        ? "border-brand-500 bg-brand-50 dark:bg-brand-500/10"
+                        : "border-slate-200 hover:border-brand-300 dark:border-slate-700"
                     }`}
                   >
                     {icon}

@@ -1,6 +1,6 @@
 const styles: Record<string, string> = {
-  New: "bg-violet-100 text-violet-700 dark:bg-violet-500/20 dark:text-violet-300",
-  Contacted: "bg-sky-100 text-sky-700 dark:bg-sky-500/20 dark:text-sky-300",
+  New: "bg-brand-100 text-brand-700 dark:bg-brand-500/20 dark:text-brand-300",
+  Contacted: "bg-accent-100 text-accent-700 dark:bg-accent-500/20 dark:text-accent-300",
   Closed: "bg-emerald-100 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300",
 };
 

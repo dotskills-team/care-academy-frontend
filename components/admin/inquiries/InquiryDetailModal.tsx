@@ -139,7 +139,7 @@ export default function InquiryDetailModal({ id, can, onClose }: Props) {
           </div>
         ) : (
           <div className="grid place-items-center py-16" role="status" aria-label="Loading inquiry">
-            <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+            <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
           </div>
         )
       ) : (
@@ -246,7 +246,7 @@ export default function InquiryDetailModal({ id, can, onClose }: Props) {
                   <button
                     type="submit"
                     disabled={!note.trim() || addNote.isPending}
-                    className="rounded-xl bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+                    className="rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
                   >
                     {addNote.isPending ? "Saving…" : "Add note"}
                   </button>

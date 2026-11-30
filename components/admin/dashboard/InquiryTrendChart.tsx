@@ -33,8 +33,8 @@ export default function InquiryTrendChart({ points }: { points: TrendPoint[] }) 
       <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="Inquiry trend line chart">
         <defs>
           <linearGradient id="trendFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+            <stop offset="0%" stopColor="#2a6fd0" stopOpacity="0.25" />
+            <stop offset="100%" stopColor="#2a6fd0" stopOpacity="0" />
           </linearGradient>
         </defs>
         {ticks.map((t) => (
@@ -50,12 +50,12 @@ export default function InquiryTrendChart({ points }: { points: TrendPoint[] }) 
           </g>
         ))}
         {area && <path d={area} fill="url(#trendFill)" />}
-        {line && <path d={line} fill="none" strokeWidth="2" className="stroke-violet-600 dark:stroke-violet-400" />}
+        {line && <path d={line} fill="none" strokeWidth="2" className="stroke-brand-600 dark:stroke-brand-400" />}
         {points.map((p, i) => (
           <g key={`${i}-${p.label}`}>
             <circle
               cx={x(i)} cy={y(p.value)} r={every > 1 ? 2.5 : 3.5} strokeWidth="2"
-              className="fill-white stroke-violet-600 dark:fill-slate-900 dark:stroke-violet-400"
+              className="fill-white stroke-brand-600 dark:fill-slate-900 dark:stroke-brand-400"
             >
               <title>{`${p.label}: ${p.value}`}</title>
             </circle>

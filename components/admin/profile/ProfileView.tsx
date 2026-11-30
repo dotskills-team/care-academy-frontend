@@ -12,11 +12,11 @@ import { authKeys, useCurrentUser } from "@/lib/auth/hooks";
 import { initials } from "@/lib/auth/format";
 
 const inputClass =
-  "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800/60";
+  "mt-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800/60";
 const labelClass = "block text-sm font-medium text-slate-700 dark:text-slate-200";
 const errClass = "mt-1 block text-xs text-rose-600 dark:text-rose-400";
 const primaryBtn =
-  "inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60";
+  "inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60";
 
 const fmt = (iso?: string, time = false) =>
   iso
@@ -193,7 +193,7 @@ export default function ProfileView() {
   if (isPending || !user) {
     return (
       <div className="grid place-items-center py-24" role="status" aria-label="Loading profile">
-        <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+        <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
       </div>
     );
   }
@@ -210,7 +210,7 @@ export default function ProfileView() {
       <div className="grid gap-5 xl:grid-cols-[340px_1fr]">
         <section className="h-fit rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-col items-center text-center">
-            <span className="grid h-20 w-20 place-items-center rounded-full bg-indigo-100 text-2xl font-bold text-indigo-700 ring-4 ring-indigo-50 dark:bg-indigo-500/20 dark:text-indigo-300 dark:ring-indigo-500/10">
+            <span className="grid h-20 w-20 place-items-center rounded-full bg-brand-100 text-2xl font-bold text-brand-700 ring-4 ring-brand-50 dark:bg-brand-500/20 dark:text-brand-300 dark:ring-brand-500/10">
               {initials(user.name)}
             </span>
             <h2 className="mt-3 text-lg font-bold text-slate-900 dark:text-slate-100">{user.name}</h2>

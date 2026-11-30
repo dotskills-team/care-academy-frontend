@@ -13,7 +13,7 @@ export default function PageHeader({ lastUpdated }: { lastUpdated: string }) {
         <h1 className="flex flex-wrap items-center gap-3 text-2xl font-bold text-slate-900 dark:text-slate-100">
           Welcome back{user ? `, ${user.name}` : ""}!
           {user && (
-            <span className="rounded-full bg-violet-100 px-3 py-0.5 text-xs font-semibold text-violet-700 dark:bg-violet-500/20 dark:text-violet-300">
+            <span className="rounded-full bg-brand-100 px-3 py-0.5 text-xs font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
               {formatRole(user.role.name)}
             </span>
           )}

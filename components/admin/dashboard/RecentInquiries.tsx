@@ -15,7 +15,7 @@ export default function RecentInquiries({ rows, canUpdate }: { rows: AdminInquir
       action={
         <Link
           href="/admin/inquiries"
-          className="inline-flex items-center gap-1 text-sm font-semibold text-indigo-600 hover:underline dark:text-indigo-400"
+          className="inline-flex items-center gap-1 text-sm font-semibold text-brand-600 hover:underline dark:text-brand-400"
         >
           View All Inquiries <ArrowRight className="h-4 w-4" />
         </Link>
@@ -38,7 +38,7 @@ export default function RecentInquiries({ rows, canUpdate }: { rows: AdminInquir
                 <tr key={r._id}>
                   <td className="py-3 pr-3">
                     <span className="flex items-center gap-2.5 font-medium text-slate-800 dark:text-slate-100">
-                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-indigo-100 text-xs font-semibold text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300">
+                      <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand-100 text-xs font-semibold text-brand-700 dark:bg-brand-500/20 dark:text-brand-300">
                         {initialsOf(r.name)}
                       </span>
                       {r.name}

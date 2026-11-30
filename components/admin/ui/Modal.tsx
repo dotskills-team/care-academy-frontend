@@ -52,7 +52,7 @@ export default function Modal({
         >
           <div className="flex min-w-0 items-center gap-3">
             {icon && (
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white shadow-lg shadow-indigo-500/30">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-800 text-white shadow-lg shadow-brand-500/30">
                 {icon}
               </span>
             )}

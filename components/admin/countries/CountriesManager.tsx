@@ -19,7 +19,7 @@ import type { AdminCountry } from "@/lib/api/adminCountries";
 
 const LIMIT = 10;
 const controlClass =
-  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
+  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-700 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
 const cardClass = "rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900";
 const pagerClass =
   "rounded-lg border border-slate-200 bg-white p-2.5 sm:p-2 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800";
@@ -154,7 +154,7 @@ export default function CountriesManager() {
         {can("country:create") && (
           <button
             onClick={() => setEditing("new")}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 sm:w-auto"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 sm:w-auto"
           >
             <Plus className="h-4 w-4" /> Add country
           </button>
@@ -199,7 +199,7 @@ export default function CountriesManager() {
           {!forbidden && (
             <button
               onClick={() => countries.refetch()}
-              className="mt-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
             >
               Try again
             </button>
@@ -207,7 +207,7 @@ export default function CountriesManager() {
         </div>
       ) : countries.isPending ? (
         <div className={`grid place-items-center py-20 ${cardClass}`} role="status" aria-label="Loading countries">
-          <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+          <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
         </div>
       ) : rows.length === 0 ? (
         <p className={`py-14 text-center text-sm text-slate-500 dark:text-slate-400 ${cardClass}`}>No countries found.</p>

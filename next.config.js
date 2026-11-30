@@ -8,9 +8,25 @@ const uploadPatterns = () => {
   return [{ protocol: protocol.slice(0, -1), hostname, port, pathname: "/uploads/**" }];
 };
 
+// Security headers for every page. The API sets its own with helmet, which only works in
+// Express. No Content-Security-Policy: the admin theme script is inline.
+const securityHeaders = [
+  { key: "X-Content-Type-Options", value: "nosniff" },
+  // No other site may put these pages in a frame (clickjacking)
+  { key: "X-Frame-Options", value: "SAMEORIGIN" },
+  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+  { key: "Strict-Transport-Security", value: "max-age=31536000" },
+  { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+];
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   reactStrictMode: true,
+  poweredByHeader: false,
+  async headers() {
+    // Not the proxied API and uploads: helmet has already set theirs
+    return [{ source: "/((?!api/v1/|uploads/).*)", headers: securityHeaders }];
+  },
   // Without this, moving between pages can reuse a copy up to 30 seconds old in the browser
   experimental: { staleTimes: { dynamic: 0 } },
   async redirects() {

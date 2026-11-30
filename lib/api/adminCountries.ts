@@ -43,8 +43,8 @@ export type CountryPayload = Partial<
     | "intakes" | "highlights" | "order" | "isFeatured" | "isPublished"
   >
 > & {
-  /** Removes the current image. A new one is passed as a File instead. */
-  image?: "";
+  /** "" removes the image; a URL picks one from the media library. A new upload is passed as a File. */
+  image?: string;
 };
 
 function toQuery(p: CountryListParams) {

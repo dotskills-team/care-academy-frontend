@@ -3,12 +3,13 @@
 import { useEffect, useState } from "react";
 import {
   ChevronLeft, ChevronRight, Ellipsis, ExternalLink, Eye, EyeOff, LoaderCircle,
-  Pencil, Plus, Search, Star, Trash2, TriangleAlert,
+  Pencil, Plus, Search, Star, Trash2, TriangleAlert, Upload,
 } from "lucide-react";
 import { toast } from "sonner";
 import Dropdown, { menuItemClass } from "@/components/admin/layout/Dropdown";
 import Modal from "@/components/admin/ui/Modal";
 import UniversityFormModal from "./UniversityFormModal";
+import UniversityImportModal from "./UniversityImportModal";
 import UniversityStats from "./UniversityStats";
 import { useAdminCountries } from "@/lib/admin/countries";
 import { useAdminUniversities, useDeleteUniversity, useUpdateUniversity } from "@/lib/admin/universities";
@@ -20,7 +21,7 @@ import { UNIVERSITY_TYPES, universityBadge, type UniversityType } from "@/lib/un
 
 const LIMIT = 10;
 const controlClass =
-  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
+  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-base text-slate-700 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 sm:text-sm dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
 const cardClass = "rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900";
 const pagerClass =
   "rounded-lg border border-slate-200 bg-white p-2.5 sm:p-2 hover:bg-slate-50 disabled:opacity-40 dark:border-slate-800 dark:bg-slate-900 dark:hover:bg-slate-800";
@@ -60,6 +61,7 @@ export default function UniversitiesManager() {
   const [status, setStatus] = useState("");
   const [editing, setEditing] = useState<AdminUniversity | "new" | null>(null);
   const [deleting, setDeleting] = useState<AdminUniversity | null>(null);
+  const [importing, setImporting] = useState(false);
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -174,14 +176,27 @@ export default function UniversitiesManager() {
           </p>
         </div>
         {can("university:create") && (
-          <button
-            onClick={() => setEditing("new")}
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700 sm:w-auto"
-          >
-            <Plus className="h-4 w-4" /> Add university
-          </button>
+          <div className="flex w-full flex-wrap gap-2 sm:w-auto">
+            {/* An import can also change universities */}
+            {can("university:update") && (
+              <button
+                onClick={() => setImporting(true)}
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-sm hover:bg-slate-50 sm:flex-none dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              >
+                <Upload className="h-4 w-4" /> Import CSV
+              </button>
+            )}
+            <button
+              onClick={() => setEditing("new")}
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700 sm:flex-none"
+            >
+              <Plus className="h-4 w-4" /> Add university
+            </button>
+          </div>
         )}
       </div>
+
+      {importing && <UniversityImportModal onClose={() => setImporting(false)} />}
 
       <UniversityStats />
 
@@ -225,7 +240,7 @@ export default function UniversitiesManager() {
           {!forbidden && (
             <button
               onClick={() => universities.refetch()}
-              className="mt-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
             >
               Try again
             </button>
@@ -233,7 +248,7 @@ export default function UniversitiesManager() {
         </div>
       ) : universities.isPending ? (
         <div className={`grid place-items-center py-20 ${cardClass}`} role="status" aria-label="Loading universities">
-          <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+          <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
         </div>
       ) : rows.length === 0 ? (
         <p className={`py-14 text-center text-sm text-slate-500 dark:text-slate-400 ${cardClass}`}>No universities found.</p>

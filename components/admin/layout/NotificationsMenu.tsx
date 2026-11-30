@@ -1,14 +1,49 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Bell } from "lucide-react";
 import Dropdown from "./Dropdown";
-import { notifications as initial } from "@/lib/admin/session";
+import { useNewInquiries } from "@/lib/admin/inquiries";
+import { formatDateTime } from "@/lib/admin/inquiryFormat";
+import { useCurrentUser } from "@/lib/auth/hooks";
 
+// The bell lists the latest inquiries that nobody has picked up (status New). "Read" is
+// kept in this browser only: the time of the newest one at "Mark all read".
 export default function NotificationsMenu() {
-  const [items, setItems] = useState(initial);
-  const unread = items.filter((n) => !n.read).length;
+  const { data: me } = useCurrentUser();
+  const canRead =
+    !!me &&
+    ((me.role.isSystem && me.role.name === "SUPER_ADMIN") || me.role.permissions.includes("inquiry:read"));
+  const inquiries = useNewInquiries(canRead);
+  const items = canRead ? inquiries.data?.inquiries ?? [] : [];
+  const total = canRead ? inquiries.data?.meta.total ?? 0 : 0;
+
+  const storageKey = me ? `care-admin-notifications-seen:${me._id}` : "";
+  const [seen, setSeen] = useState("");
+  // Read after mounting: there is no localStorage while the server renders
+  useEffect(() => {
+    if (!storageKey) return;
+    try {
+      setSeen(localStorage.getItem(storageKey) ?? "");
+    } catch {
+      // Storage can be blocked; everything then shows as unread
+    }
+  }, [storageKey]);
+
+  // ISO times compare correctly as strings
+  const unread = items.filter((n) => n.createdAt > seen).length;
+
+  function markAllRead() {
+    const newest = items[0]?.createdAt;
+    if (!newest) return;
+    setSeen(newest);
+    try {
+      localStorage.setItem(storageKey, newest);
+    } catch {
+      // Still read until the page is reloaded
+    }
+  }
 
   return (
     <Dropdown
@@ -25,32 +60,52 @@ export default function NotificationsMenu() {
     >
       <div className="flex items-center justify-between px-3 py-2">
         <span className="text-sm font-bold text-slate-900 dark:text-slate-100">Notifications</span>
-        {/* TODO(api): persist read state */}
         <button
           type="button"
-          onClick={() => setItems((l) => l.map((n) => ({ ...n, read: true })))}
+          onClick={markAllRead}
           disabled={!unread}
-          className="text-xs font-semibold text-indigo-600 hover:underline disabled:opacity-40 dark:text-indigo-400"
+          className="text-xs font-semibold text-brand-600 hover:underline disabled:opacity-40 dark:text-brand-400"
         >
           Mark all read
         </button>
       </div>
-      <ul className="max-h-72 overflow-y-auto">
-        {items.map((n) => (
-          <li key={n.id}>
-            <Link
-              href={n.href}
-              className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
-            >
-              <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.read ? "bg-transparent" : "bg-indigo-500"}`} />
-              <span className="min-w-0 flex-1">
-                <span className="block text-slate-800 dark:text-slate-200">{n.text}</span>
-                <span className="block text-xs text-slate-500 dark:text-slate-400">{n.time}</span>
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {items.length === 0 ? (
+        <p className="px-3 py-4 text-center text-sm text-slate-500 dark:text-slate-400">
+          {canRead && inquiries.isError
+            ? "Could not load notifications."
+            : canRead && inquiries.isPending
+              ? "Loading…"
+              : "No new inquiries."}
+        </p>
+      ) : (
+        <>
+          <ul className="max-h-72 overflow-y-auto">
+            {items.map((n) => (
+              <li key={n._id}>
+                <Link
+                  href={`/admin/inquiries?id=${n._id}`}
+                  className="flex items-start gap-2.5 rounded-lg px-3 py-2 text-sm hover:bg-slate-100 dark:hover:bg-slate-800"
+                >
+                  <span className={`mt-1.5 h-2 w-2 shrink-0 rounded-full ${n.createdAt > seen ? "bg-brand-500" : "bg-transparent"}`} />
+                  <span className="min-w-0 flex-1">
+                    <span className="block break-words text-slate-800 dark:text-slate-200">
+                      New inquiry from {n.name}
+                      {n.countries.length > 0 && ` (${n.countries.join(", ")})`}
+                    </span>
+                    <span className="block text-xs text-slate-500 dark:text-slate-400">{formatDateTime(n.createdAt)}</span>
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <Link
+            href="/admin/inquiries"
+            className="block px-3 py-2 text-center text-xs font-semibold text-brand-600 hover:underline dark:text-brand-400"
+          >
+            {total} waiting to be contacted · View inquiries
+          </Link>
+        </>
+      )}
     </Dropdown>
   );
 }

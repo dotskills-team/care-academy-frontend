@@ -2,20 +2,12 @@ import Image from "next/image";
 import SectionHeading from "@/components/SectionHeading";
 import { stats } from "@/lib/data";
 import { getCountries } from "@/lib/api/countries";
+import { getTeamMembers } from "@/lib/api/team";
 
 export const metadata = { title: "About Us" };
 
-// PLACEHOLDER portraits (stock photos). Replace names, roles and photos with the real
-// team once the client sends them (save as public/images/team/member-N.jpg).
-const team = [
-  { name: "Team Member", role: "Founder & CEO", photo: "/images/team/member-1.jpg" },
-  { name: "Team Member", role: "Head of Counselling", photo: "/images/team/member-4.jpg" },
-  { name: "Team Member", role: "Visa Specialist", photo: "/images/team/member-3.jpg" },
-  { name: "Team Member", role: "Admissions Officer", photo: "/images/team/member-2.jpg" },
-];
-
 export default async function AboutPage() {
-  const countries = await getCountries();
+  const [countries, team] = await Promise.all([getCountries(), getTeamMembers()]);
   const allStats = [
     ...(countries.length ? [{ value: String(countries.length), label: "European destinations" }] : []),
     ...stats,
@@ -56,17 +48,19 @@ export default async function AboutPage() {
         </div>
       </section>
 
-      <section className="section bg-slate-50">
+      {team.length > 0 && <section id="team" className="section scroll-mt-20 bg-slate-50">
         <div className="container">
           <SectionHeading center eyebrow="Our People" title="Meet the Team" />
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-            {team.map((m, i) => (
-              <div key={i} className="card card-accent group overflow-hidden">
+            {team.map((m) => (
+              <div key={m._id} className="card card-accent group overflow-hidden">
                 <div className="relative aspect-[4/5] w-full overflow-hidden bg-brand-50">
-                  <Image src={m.photo} alt={`${m.role}`} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="object-cover object-top transition duration-500 group-hover:scale-105" />
+                  {m.image
+                    ? <Image src={m.image} alt={m.name} fill sizes="(max-width:640px) 100vw, (max-width:1024px) 50vw, 25vw" className="object-cover object-top transition duration-500 group-hover:scale-105" />
+                    : <span aria-hidden="true" className="absolute inset-0 grid place-items-center text-7xl font-bold text-brand-600">{m.name.charAt(0).toUpperCase()}</span>}
                   <div className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-brand-900/80 to-transparent" />
                 </div>
-                <div className="p-5 text-center">
+                <div className="break-words p-5 text-center">
                   <h3 className="font-semibold text-slate-900">{m.name}</h3>
                   <p className="mt-1 text-sm font-medium text-brand-600">{m.role}</p>
                 </div>
@@ -74,7 +68,7 @@ export default async function AboutPage() {
             ))}
           </div>
         </div>
-      </section>
+      </section>}
     </>
   );
 }

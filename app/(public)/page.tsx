@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowRight, Quote, MapPin, GraduationCap, Building2, Wallet } from "lucide-react";
+import { ArrowRight, Quote, MapPin, GraduationCap, Building2, Wallet, ExternalLink } from "lucide-react";
 import HeroSlider from "@/components/HeroSlider";
 import HeroSearch from "@/components/HeroSearch";
 import SectionHeading from "@/components/SectionHeading";
@@ -12,16 +12,24 @@ import Flag from "@/components/Flag";
 import InquiryFormSection from "@/components/InquiryFormSection";
 import { formImage, intro, servicesImage, introImage } from "@/lib/home";
 import UniversityCard from "@/components/universities/UniversityCard";
-import { scholarships, testimonials } from "@/lib/data";
+import { getScholarships } from "@/lib/api/scholarships";
+import { getPartners } from "@/lib/api/partners";
+import { formatDay } from "@/lib/formatDay";
+import { getTestimonials } from "@/lib/api/testimonials";
 import { getCountries } from "@/lib/api/countries";
 import { getUniversities } from "@/lib/api/universities";
 import { getServices } from "@/lib/api/services";
+import { getFaqs } from "@/lib/api/resources";
 
 export default async function HomePage() {
-  const [countries, { universities: featuredUniversities }, services] = await Promise.all([
+  const [countries, { universities: featuredUniversities }, services, faqs, testimonials, scholarships, partners] = await Promise.all([
     getCountries(),
     getUniversities({ featured: true, limit: 3 }),
     getServices(),
+    getFaqs(),
+    getTestimonials(),
+    getScholarships(),
+    getPartners(),
   ]);
   const featured = countries.filter((c) => c.isFeatured);
   const featuredServices = services.filter((s) => s.isFeatured);
@@ -153,7 +161,7 @@ export default async function HomePage() {
       </section>}
 
       {/* Scholarships */}
-      {scholarships.length > 0 && <section className="section bg-brand-800 text-white">
+      {scholarships.length > 0 && <section id="scholarships" className="section scroll-mt-20 bg-brand-800 text-white">
         <div className="container">
           <div className="mx-auto mb-12 max-w-2xl text-center">
             <p className="text-sm font-semibold uppercase tracking-wider text-accent-400">Funding</p>
@@ -161,16 +169,25 @@ export default async function HomePage() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {scholarships.map((s) => (
-              <div key={s.name} className="rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur transition hover:-translate-y-1 hover:border-accent-400/60 hover:bg-white/15">
+              <div key={s._id} className="flex flex-col break-words rounded-2xl border border-white/10 bg-white/10 p-6 backdrop-blur transition hover:-translate-y-1 hover:border-accent-400/60 hover:bg-white/15">
                 <span className="grid h-11 w-11 place-items-center rounded-xl bg-accent-500 text-slate-900">
                   <Wallet className="h-5 w-5" />
                 </span>
-                <p className="mt-4 text-sm text-brand-100">{s.country}</p>
+                <p className="mt-4 text-sm text-brand-100">{s.country.name}</p>
                 <h3 className="mt-1 font-semibold">{s.name}</h3>
+                {s.provider && <p className="mt-1 text-xs text-brand-100">{s.provider}</p>}
                 <p className="mt-4 text-xl font-bold text-accent-400">{s.amount}</p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-brand-100">
-                  <GraduationCap className="h-3.5 w-3.5" /> {s.level}
+                <p className="mt-1 flex items-start gap-1.5 text-xs text-brand-100">
+                  <GraduationCap className="h-3.5 w-3.5 shrink-0" /> {s.levels.join(", ")}
                 </p>
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-4 text-xs">
+                  {s.deadline && <span className="text-brand-100">Apply by {formatDay(s.deadline)}</span>}
+                  {s.link && (
+                    <a href={s.link} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 font-semibold text-accent-400 hover:underline">
+                      Official details <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
               </div>
             ))}
           </div>
@@ -178,19 +195,21 @@ export default async function HomePage() {
       </section>}
 
       {/* Success stories */}
-      {testimonials.length > 0 && <section className="section">
+      {testimonials.length > 0 && <section id="success-stories" className="section scroll-mt-20">
         <div className="container">
           <SectionHeading center eyebrow="Success Stories" title="What Our Students Say" />
           <div className="grid gap-6 md:grid-cols-3">
-            {testimonials.map((t, i) => (
-              <figure key={i} className="card card-accent flex flex-col p-6 pt-7">
+            {testimonials.map((t) => (
+              <figure key={t._id} className="card card-accent flex flex-col p-6 pt-7">
                 <Quote className="h-9 w-9 text-accent-500" />
-                <blockquote className="mt-3 flex-1 leading-relaxed text-slate-600">{t.quote}</blockquote>
+                <blockquote className="mt-3 flex-1 break-words leading-relaxed text-slate-600">{t.quote}</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
-                  <span className="relative h-11 w-11 overflow-hidden rounded-full ring-2 ring-accent-500">
-                    <Image src={t.image} alt={t.name} fill sizes="44px" className="object-cover" />
+                  <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-600 font-bold text-white ring-2 ring-accent-500">
+                    {t.image
+                      ? <Image src={t.image} alt={t.name} fill sizes="44px" className="object-cover" />
+                      : <span aria-hidden="true">{t.name.charAt(0).toUpperCase()}</span>}
                   </span>
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-semibold text-slate-900">{t.name}</span>
                     <span className="block text-xs text-slate-500">{t.course}</span>
                   </span>
@@ -201,13 +220,35 @@ export default async function HomePage() {
         </div>
       </section>}
 
+      {/* Partners */}
+      {partners.length > 0 && <section id="partners" className="section scroll-mt-20">
+        <div className="container">
+          <SectionHeading center eyebrow="Partners" title="Our Partners" />
+          <ul className="flex flex-wrap justify-center gap-5">
+            {partners.map((p) => {
+              const logo = p.image
+                ? <span className="relative block h-16 w-full"><Image src={p.image} alt={p.name} fill sizes="200px" className="object-contain" /></span>
+                : <span className="break-words text-center font-semibold text-slate-700">{p.name}</span>;
+              const box = "card grid h-28 w-full place-items-center p-5";
+              return (
+                <li key={p._id} className="w-40 sm:w-52">
+                  {p.website
+                    ? <a href={p.website} target="_blank" rel="noopener noreferrer" title={p.name} className={box}>{logo}</a>
+                    : <div title={p.name} className={box}>{logo}</div>}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </section>}
+
       {/* FAQ */}
-      <section className="section bg-slate-50">
+      {faqs.length > 0 && <section className="section bg-slate-50">
         <div className="container">
           <Reveal dir="up"><SectionHeading center eyebrow="FAQ" title="Frequently Asked Questions" /></Reveal>
-          <Faq />
+          <Faq items={faqs} />
         </div>
-      </section>
+      </section>}
 
       {/* Inquiry form */}
       <section id="consultation-booking-form" className="section scroll-mt-20 bg-brand-800 text-white">

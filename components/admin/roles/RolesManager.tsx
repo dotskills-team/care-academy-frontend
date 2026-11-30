@@ -42,7 +42,7 @@ export default function RolesManager() {
                 roles.refetch();
                 registry.refetch();
               }}
-              className="mt-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
             >
               Try again
             </button>
@@ -55,7 +55,7 @@ export default function RolesManager() {
   if (roles.isPending || registry.isPending) {
     return (
       <div className="grid place-items-center py-24" role="status" aria-label="Loading roles">
-        <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+        <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
       </div>
     );
   }
@@ -70,7 +70,7 @@ export default function RolesManager() {
           can("role:create") && (
             <button
               onClick={() => setSelected(NEW)}
-              className="inline-flex items-center gap-1 rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="inline-flex items-center gap-1 rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700"
             >
               <Plus className="h-4 w-4" /> New
             </button>
@@ -87,13 +87,13 @@ export default function RolesManager() {
                   aria-current={active}
                   className={`w-full rounded-xl border px-3 py-2.5 text-left transition ${
                     active
-                      ? "border-indigo-300 bg-indigo-50 dark:border-indigo-500/50 dark:bg-indigo-500/10"
+                      ? "border-brand-300 bg-brand-50 dark:border-brand-500/50 dark:bg-brand-500/10"
                       : "border-transparent hover:bg-slate-50 dark:hover:bg-slate-800/60"
                   }`}
                 >
                   <span className="flex items-center justify-between gap-2">
                     <span className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                      <ShieldCheck className="h-4 w-4 text-indigo-600 dark:text-indigo-400" />
+                      <ShieldCheck className="h-4 w-4 text-brand-600 dark:text-brand-400" />
                       {formatRole(r.name)}
                     </span>
                     {r.isSystem && (
@@ -110,7 +110,7 @@ export default function RolesManager() {
             );
           })}
           {activeId === NEW && (
-            <li className="rounded-xl border border-dashed border-indigo-300 px-3 py-2.5 text-sm font-semibold text-indigo-700 dark:border-indigo-500/50 dark:text-indigo-300">
+            <li className="rounded-xl border border-dashed border-brand-300 px-3 py-2.5 text-sm font-semibold text-brand-700 dark:border-brand-500/50 dark:text-brand-300">
               New role (unsaved)
             </li>
           )}

@@ -9,6 +9,8 @@ export interface DashboardStat {
   key: string;
   label: string;
   value: number;
+  /** A short line under the value */
+  note?: string;
   /** Percent change vs. the previous period; 0 renders as flat, null hides it. */
   change: number | null;
   /** lucide-react icon name, resolved by components/Icon. */
@@ -35,17 +37,11 @@ export interface QuickAction {
 
 /** A line in the dashboard side lists. `color` is a Tailwind bg-* class for the dot. */
 export interface TimedItem {
+  id: string;
   text: string;
   time: string;
+  href?: string;
   color?: string;
-}
-
-export interface DashboardOverview {
-  stats: DashboardStat[];
-  quickActions: QuickAction[];
-  contentUpdates: TimedItem[];
-  deadlines: TimedItem[];
-  activity: TimedItem[];
 }
 
 export interface NavItem {
@@ -57,12 +53,4 @@ export interface NavItem {
 export interface NavGroup {
   heading: string;
   items: (NavItem & { icon: string })[];
-}
-
-export interface Notification {
-  id: string;
-  text: string;
-  time: string;
-  href: string;
-  read: boolean;
 }

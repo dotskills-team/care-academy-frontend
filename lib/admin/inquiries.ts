@@ -24,6 +24,15 @@ export const useAdminInquiries = (params: InquiryListParams) =>
     refetchInterval: REFRESH_MS,
   });
 
+// For the topbar bell. Under "all", so changing a status refreshes it.
+export const useNewInquiries = (enabled: boolean) =>
+  useQuery({
+    queryKey: [...inquiryKeys.all, "notifications"],
+    queryFn: ({ signal }) => adminInquiriesApi.list({ page: 1, limit: 5, status: "New" }, signal),
+    refetchInterval: REFRESH_MS,
+    enabled,
+  });
+
 export const useInquiry = (id: string) =>
   useQuery({ queryKey: inquiryKeys.detail(id), queryFn: ({ signal }) => adminInquiriesApi.get(id, signal) });
 

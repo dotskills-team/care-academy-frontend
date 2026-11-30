@@ -30,7 +30,7 @@ import type { ManagedUser } from "@/lib/api/users";
 
 const LIMIT = 10;
 const controlClass =
-  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
+  "rounded-xl border border-slate-200 bg-white px-3 py-2.5 text-sm text-slate-700 outline-none transition focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200";
 
 const fmtDate = (iso?: string) =>
   iso
@@ -39,12 +39,12 @@ const fmtDate = (iso?: string) =>
 
 // Avatar colour is derived from the name so it stays stable between renders.
 const avatarTones = [
-  "bg-indigo-100 text-indigo-700 ring-indigo-200 dark:bg-indigo-500/20 dark:text-indigo-300 dark:ring-indigo-500/30",
+  "bg-brand-100 text-brand-700 ring-brand-200 dark:bg-brand-500/20 dark:text-brand-300 dark:ring-brand-500/30",
   "bg-emerald-100 text-emerald-700 ring-emerald-200 dark:bg-emerald-500/20 dark:text-emerald-300 dark:ring-emerald-500/30",
   "bg-amber-100 text-amber-700 ring-amber-200 dark:bg-amber-500/20 dark:text-amber-300 dark:ring-amber-500/30",
   "bg-rose-100 text-rose-700 ring-rose-200 dark:bg-rose-500/20 dark:text-rose-300 dark:ring-rose-500/30",
   "bg-sky-100 text-sky-700 ring-sky-200 dark:bg-sky-500/20 dark:text-sky-300 dark:ring-sky-500/30",
-  "bg-violet-100 text-violet-700 ring-violet-200 dark:bg-violet-500/20 dark:text-violet-300 dark:ring-violet-500/30",
+  "bg-brand-100 text-brand-700 ring-brand-200 dark:bg-brand-500/20 dark:text-brand-300 dark:ring-brand-500/30",
 ];
 const avatarTone = (name: string) =>
   avatarTones[[...name].reduce((h, c) => h + c.charCodeAt(0), 0) % avatarTones.length];
@@ -157,7 +157,7 @@ export default function UsersManager() {
 
   const youTag = (u: ManagedUser) =>
     isSelf(u) && (
-      <span className="ml-1.5 rounded-md bg-indigo-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-indigo-600 dark:bg-indigo-500/15 dark:text-indigo-300">
+      <span className="ml-1.5 rounded-md bg-brand-50 px-1.5 py-0.5 text-[10px] font-semibold uppercase text-brand-600 dark:bg-brand-500/15 dark:text-brand-300">
         You
       </span>
     );
@@ -176,7 +176,7 @@ export default function UsersManager() {
         {can("user:create") && (
           <button
             onClick={() => setEditing("new")}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-700"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-brand-600 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-700"
           >
             <Plus className="h-4 w-4" /> Add user
           </button>
@@ -267,7 +267,7 @@ export default function UsersManager() {
           {!forbidden && (
             <button
               onClick={() => users.refetch()}
-              className="mt-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700"
+              className="mt-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700"
             >
               Try again
             </button>
@@ -275,7 +275,7 @@ export default function UsersManager() {
         </div>
       ) : users.isPending ? (
         <div className="grid place-items-center rounded-2xl border border-slate-200 bg-white py-20 dark:border-slate-800 dark:bg-slate-900" role="status" aria-label="Loading users">
-          <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+          <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
         </div>
       ) : (
         <div className={users.isPlaceholderData ? "opacity-60 transition-opacity" : "transition-opacity"}>

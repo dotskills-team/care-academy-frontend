@@ -13,9 +13,9 @@ export default function InquiryStats() {
   const cards: StatCardData[] = [
     { label: "Total Inquiries", hint: "All time", value: s?.total ?? 0, icon: Inbox, tone: "indigo" },
     { label: "New", hint: "Waiting for contact", value: s?.new ?? 0, icon: UserPlus, tone: "violet" },
-    { label: "Contacted", hint: "In progress", value: s?.contacted ?? 0, icon: PhoneCall, tone: "sky" },
+    { label: "Contacted", hint: "In progress", value: s?.contacted ?? 0, icon: PhoneCall, tone: "amber" },
     { label: "Closed", hint: "Finished", value: s?.closed ?? 0, icon: CircleCheck, tone: "emerald" },
-    { label: "Unassigned", hint: "Open, no counsellor", value: s?.unassigned ?? 0, icon: UserX, tone: "amber" },
+    { label: "Unassigned", hint: "Open, no counsellor", value: s?.unassigned ?? 0, icon: UserX, tone: "sky" },
     { label: "Assigned to Me", hint: "Still open", value: s?.mine ?? 0, icon: UserCheck, tone: "rose" },
   ];
 

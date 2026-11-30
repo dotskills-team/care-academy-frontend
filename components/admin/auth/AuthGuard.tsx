@@ -31,7 +31,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
           <button
             onClick={() => refetch()}
             disabled={isFetching}
-            className="mt-4 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-70"
+            className="mt-4 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-70"
           >
             {isFetching ? "Retrying…" : "Try again"}
           </button>
@@ -42,7 +42,7 @@ export default function AuthGuard({ children }: { children: React.ReactNode }) {
 
   return (
     <div className="grid min-h-screen place-items-center bg-slate-50 dark:bg-slate-950" role="status" aria-label="Loading">
-      <LoaderCircle className="h-8 w-8 animate-spin text-indigo-600 dark:text-indigo-400" />
+      <LoaderCircle className="h-8 w-8 animate-spin text-brand-600 dark:text-brand-400" />
     </div>
   );
 }

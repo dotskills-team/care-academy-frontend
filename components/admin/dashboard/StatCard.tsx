@@ -5,8 +5,8 @@ import type { DashboardStat, Tone } from "@/lib/admin/types";
 // Full class strings so Tailwind can see them.
 const tones: Record<Tone, { card: string; badge: string }> = {
   violet: {
-    card: "bg-violet-50 border-violet-100 dark:bg-violet-500/10 dark:border-violet-500/20",
-    badge: "bg-violet-100 text-violet-600 dark:bg-violet-500/20 dark:text-violet-300",
+    card: "bg-brand-50 border-brand-100 dark:bg-brand-500/10 dark:border-brand-500/20",
+    badge: "bg-brand-100 text-brand-600 dark:bg-brand-500/20 dark:text-brand-300",
   },
   sky: {
     card: "bg-sky-50 border-sky-100 dark:bg-sky-500/10 dark:border-sky-500/20",
@@ -25,8 +25,8 @@ const tones: Record<Tone, { card: string; badge: string }> = {
     badge: "bg-rose-100 text-rose-600 dark:bg-rose-500/20 dark:text-rose-300",
   },
   indigo: {
-    card: "bg-indigo-50 border-indigo-100 dark:bg-indigo-500/10 dark:border-indigo-500/20",
-    badge: "bg-indigo-100 text-indigo-600 dark:bg-indigo-500/20 dark:text-indigo-300",
+    card: "bg-brand-50 border-brand-100 dark:bg-brand-500/10 dark:border-brand-500/20",
+    badge: "bg-brand-100 text-brand-600 dark:bg-brand-500/20 dark:text-brand-300",
   },
 };
 
@@ -36,6 +36,7 @@ export default function StatCard({
   change,
   icon,
   tone = "violet",
+  note,
   changeLabel = "vs. previous 7 days",
 }: Omit<DashboardStat, "key"> & { changeLabel?: string }) {
   const t = tones[tone] ?? tones.violet;
@@ -71,6 +72,7 @@ export default function StatCard({
             </span>
           )}
         </div>
+        {note && <p className="mt-0.5 truncate text-[11px] text-slate-500 dark:text-slate-400" title={note}>{note}</p>}
       </div>
     </div>
   );

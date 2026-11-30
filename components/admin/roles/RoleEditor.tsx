@@ -13,7 +13,7 @@ const humanize = (s: string) =>
   s.replace(/([a-z])([A-Z])/g, "$1 $2").replace(/^./, (c) => c.toUpperCase());
 
 const inputClass =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800/60";
+  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 outline-none focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:disabled:bg-slate-800/60";
 
 interface Props {
   /** undefined means "creating a new role" */
@@ -205,7 +205,7 @@ export default function RoleEditor({
                               checked={perms.has(p)}
                               disabled={locked}
                               onChange={(e) => toggle(p, e.target.checked)}
-                              className="h-4 w-4 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 dark:border-slate-600 dark:bg-slate-800"
+                              className="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500 dark:border-slate-600 dark:bg-slate-800"
                             />
                             {humanize(a)}
                           </label>
@@ -224,7 +224,7 @@ export default function RoleEditor({
                       className={`grid h-5 w-5 place-items-center rounded border align-middle disabled:cursor-not-allowed disabled:opacity-50 ${
                         count === 0
                           ? "border-slate-300 bg-white dark:border-slate-600 dark:bg-slate-800"
-                          : "border-indigo-600 bg-indigo-600 text-white"
+                          : "border-brand-600 bg-brand-600 text-white"
                       }`}
                     >
                       {count === keys.length ? (
@@ -286,7 +286,7 @@ export default function RoleEditor({
             <button
               onClick={save}
               disabled={busy || !canSave}
-              className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-lg bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {(create.isPending || update.isPending) && <LoaderCircle className="h-4 w-4 animate-spin" />}
               {isNew ? "Create role" : "Save changes"}

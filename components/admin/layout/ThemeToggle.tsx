@@ -5,7 +5,7 @@ import { Check, Monitor, Moon, Sun } from "lucide-react";
 import Dropdown, { menuItemClass } from "./Dropdown";
 import type { LucideIcon } from "lucide-react";
 
-// Keep the key (and the resolve logic) in sync with the inline script in app/admin/layout.js.
+// Keep the key (and the resolve logic) in sync with components/providers/ThemeScript.tsx.
 type Theme = "light" | "dark" | "system";
 
 const KEY = "care-admin-theme";
@@ -23,14 +23,14 @@ function apply(theme: Theme) {
 }
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState<Theme>("system");
+  const [theme, setTheme] = useState<Theme>("light");
   const [dark, setDark] = useState(false);
 
   useEffect(() => {
-    let saved: Theme = "system";
+    let saved: Theme = "light";
     try {
       const s = localStorage.getItem(KEY);
-      if (s === "light" || s === "dark") saved = s;
+      if (s === "dark" || s === "system") saved = s;
     } catch {}
     setTheme(saved);
     setDark(document.documentElement.classList.contains("dark"));
@@ -49,8 +49,7 @@ export default function ThemeToggle() {
     setTheme(value);
     setDark(apply(value));
     try {
-      if (value === "system") localStorage.removeItem(KEY);
-      else localStorage.setItem(KEY, value);
+      localStorage.setItem(KEY, value);
     } catch {}
   }
 
@@ -65,7 +64,7 @@ export default function ThemeToggle() {
         <button key={value} type="button" role="menuitemradio" aria-checked={theme === value} onClick={() => choose(value)} className={menuItemClass}>
           <Icon className="h-4 w-4" />
           {label}
-          {theme === value && <Check className="ml-auto h-4 w-4 text-indigo-600 dark:text-indigo-400" />}
+          {theme === value && <Check className="ml-auto h-4 w-4 text-brand-600 dark:text-brand-400" />}
         </button>
       ))}
     </Dropdown>

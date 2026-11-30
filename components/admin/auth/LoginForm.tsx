@@ -15,10 +15,10 @@ type Fields = { email?: string; password?: string };
 const inputBase =
   "peer h-11 w-full rounded-xl border bg-white/70 pl-10 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:bg-white focus:ring-4 dark:bg-slate-950/50 dark:text-slate-100 dark:focus:bg-slate-950";
 const inputOk =
-  "border-slate-200 hover:border-slate-300 focus:border-indigo-500 focus:ring-indigo-500/15 dark:border-slate-700 dark:hover:border-slate-600";
+  "border-slate-200 hover:border-slate-300 focus:border-brand-500 focus:ring-brand-500/15 dark:border-slate-700 dark:hover:border-slate-600";
 const inputBad = "border-rose-400 focus:border-rose-500 focus:ring-rose-500/15";
 const iconBase =
-  "pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition peer-focus:text-indigo-500";
+  "pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400 transition peer-focus:text-brand-500";
 const labelClass = "mb-1.5 block text-sm font-medium text-slate-700 dark:text-slate-300";
 
 export default function LoginForm() {
@@ -64,7 +64,7 @@ export default function LoginForm() {
   if (login.isIdle && (session.isPending || session.data)) {
     return (
       <div className="grid place-items-center py-14" role="status" aria-label="Loading">
-        <LoaderCircle className="h-7 w-7 animate-spin text-indigo-600 dark:text-indigo-400" />
+        <LoaderCircle className="h-7 w-7 animate-spin text-brand-600 dark:text-brand-400" />
       </div>
     );
   }
@@ -154,7 +154,7 @@ export default function LoginForm() {
       <button
         type="submit"
         disabled={busy}
-        className="group flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 px-4 text-sm font-semibold text-white shadow-lg shadow-indigo-600/25 transition hover:from-indigo-500 hover:to-violet-500 hover:shadow-indigo-600/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-indigo-500/30 disabled:cursor-not-allowed disabled:opacity-70"
+        className="group flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand-600 to-brand-700 px-4 text-sm font-semibold text-white shadow-lg shadow-brand-600/25 transition hover:from-brand-500 hover:to-brand-600 hover:shadow-brand-600/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/30 disabled:cursor-not-allowed disabled:opacity-70"
       >
         {busy ? (
           <>

@@ -35,7 +35,7 @@ export default function DateRangeTabs({
           aria-pressed={value.key === r.key}
           className={`rounded-lg px-4 py-1.5 font-medium transition ${
             value.key === r.key
-              ? "bg-indigo-600 text-white"
+              ? "bg-brand-600 text-white"
               : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
           }`}
         >
@@ -49,7 +49,7 @@ export default function DateRangeTabs({
         closeOnClick={false}
         buttonClassName={`inline-flex items-center gap-1.5 rounded-lg px-4 py-1.5 font-medium transition ${
           value.key === "custom"
-            ? "bg-indigo-600 text-white"
+            ? "bg-brand-600 text-white"
             : "text-slate-600 hover:bg-slate-50 dark:text-slate-300 dark:hover:bg-slate-800"
         }`}
         button={
@@ -71,7 +71,7 @@ export default function DateRangeTabs({
             type="button"
             disabled={!from || !to || from > to}
             onClick={() => onChange({ key: "custom", from, to })}
-            className="w-full rounded-lg bg-indigo-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-indigo-700 disabled:opacity-50"
+            className="w-full rounded-lg bg-brand-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-brand-700 disabled:opacity-50"
           >
             Apply
           </button>
