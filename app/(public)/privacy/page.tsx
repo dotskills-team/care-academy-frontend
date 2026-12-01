@@ -18,6 +18,18 @@ export default function PrivacyPage() {
           <p>We collect the information you provide through our inquiry and contact forms, such as your name, email, phone number and study preferences.</p>
           <h2 className="text-xl font-semibold text-slate-900">How We Use It</h2>
           <p>Your information is used solely to respond to your inquiries and provide our consultancy services. We do not sell your data to third parties.</p>
+          <h2 className="text-xl font-semibold text-slate-900">AI Assistant</h2>
+          <p>
+            The chat assistant is an AI service for people aged 18 or over, and its answers can be wrong. Your
+            messages are sent through our server to Google&apos;s Gemini API to create a reply. On Google&apos;s free
+            service, Google may use messages and replies to improve its products, and human reviewers may read
+            them. Do not enter names, phone numbers, passport details or other personal or sensitive information.
+            We try to remove email addresses and long numbers before sending, but this does not catch everything.
+          </p>
+          <p>
+            We do not save chat conversations. We keep only a daily count of chat requests, and our server uses
+            your IP address for a limited time to prevent abuse.
+          </p>
           <h2 className="text-xl font-semibold text-slate-900">Contact</h2>
           <p>For privacy questions, contact us on {site.phone}{site.email ? ` or email ${site.email}` : ""}.</p>
         </div>
