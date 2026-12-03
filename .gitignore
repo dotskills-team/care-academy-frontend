@@ -1,9 +1,9 @@
 /node_modules
 /.next
 /out
+!.env.example
 .DS_Store
 npm-debug.log*
 *.tsbuildinfo
 next-env.d.ts
-!.env.example
 config.bat
