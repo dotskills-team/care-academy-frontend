@@ -9,6 +9,7 @@ import Icon from "@/components/Icon";
 import Reveal from "@/components/Reveal";
 import ApplySteps from "@/components/ApplySteps";
 import Flag from "@/components/Flag";
+import Avatar from "@/components/Avatar";
 import InquiryFormSection from "@/components/InquiryFormSection";
 import { formImage, intro, servicesImage, introImage } from "@/lib/home";
 import UniversityCard from "@/components/universities/UniversityCard";
@@ -195,7 +196,7 @@ export default async function HomePage() {
       </section>}
 
       {/* Success stories */}
-      {testimonials.length > 0 && <section id="success-stories" className="section scroll-mt-20">
+      {testimonials.length > 0 && <section id="success-stories" className="section scroll-mt-20 bg-slate-50">
         <div className="container">
           <SectionHeading center eyebrow="Success Stories" title="What Our Students Say" />
           <div className="grid gap-6 md:grid-cols-3">
@@ -204,10 +205,10 @@ export default async function HomePage() {
                 <Quote className="h-9 w-9 text-accent-500" />
                 <blockquote className="mt-3 flex-1 break-words leading-relaxed text-slate-600">{t.quote}</blockquote>
                 <figcaption className="mt-5 flex items-center gap-3 border-t border-slate-100 pt-4">
-                  <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full bg-brand-600 font-bold text-white ring-2 ring-accent-500">
+                  <span className="relative grid h-11 w-11 shrink-0 place-items-center overflow-hidden rounded-full ring-2 ring-accent-500">
                     {t.image
                       ? <Image src={t.image} alt={t.name} fill sizes="44px" className="object-cover" />
-                      : <span aria-hidden="true">{t.name.charAt(0).toUpperCase()}</span>}
+                      : <Avatar />}
                   </span>
                   <span className="min-w-0">
                     <span className="block text-sm font-semibold text-slate-900">{t.name}</span>

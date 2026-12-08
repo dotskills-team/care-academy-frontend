@@ -20,6 +20,8 @@ export interface CountryStats {
   /** Tuition, visa, work rules or intakes still empty */
   missingDetails: number;
   missingImage: number;
+  /** No continent picked yet */
+  missingContinent: number;
 }
 
 export interface CountryListMeta extends ApiMeta {
@@ -34,12 +36,14 @@ export interface CountryListParams {
   searchTerm?: string;
   /** "true" | "false" | undefined (all) */
   isPublished?: string;
+  /** A continent key, "none" (not set) or undefined (all) */
+  continent?: string;
 }
 
 export type CountryPayload = Partial<
   Pick<
     AdminCountry,
-    | "name" | "code" | "intro" | "tuition" | "visa" | "workRules"
+    | "name" | "code" | "continent" | "intro" | "tuition" | "visa" | "workRules"
     | "intakes" | "highlights" | "order" | "isFeatured" | "isPublished"
   >
 > & {
@@ -51,6 +55,7 @@ function toQuery(p: CountryListParams) {
   const q = new URLSearchParams({ page: String(p.page), limit: String(p.limit), sort: "order name" });
   if (p.searchTerm?.trim()) q.set("searchTerm", p.searchTerm.trim());
   if (p.isPublished) q.set("isPublished", p.isPublished);
+  if (p.continent) q.set("continent", p.continent);
   return q.toString();
 }
 

@@ -5,7 +5,8 @@ import { CircleCheck, Eye, FileText, ImageIcon, ImageOff, Info, MessageSquareQuo
 import { toast } from "sonner";
 import ContentManager from "./ContentManager";
 import FormShell from "./FormShell";
-import { LeadIcon, MainCell, formatDate } from "./parts";
+import { MainCell, formatDate } from "./parts";
+import Avatar from "@/components/Avatar";
 import { Field, Section, Toggle, inputClass } from "@/components/admin/ui/FormControls";
 import ImagePicker from "@/components/admin/ui/ImagePicker";
 import { useResourceMutations } from "@/lib/admin/resources";
@@ -154,7 +155,7 @@ export default function TestimonialsManager() {
         { label: "Total", hint: "All entries", value: s?.total ?? 0, icon: MessageSquareQuote, tone: "indigo" },
         { label: "Published", hint: "Visible on the website", value: s?.published ?? 0, icon: CircleCheck, tone: "emerald" },
         { label: "Drafts", hint: "Hidden from visitors", value: s?.draft ?? 0, icon: FileText, tone: "sky" },
-        { label: "No Photo", hint: "Shows an initial", value: s?.missingImage ?? 0, icon: ImageOff, tone: "amber" },
+        { label: "No Photo", hint: "Shows an avatar", value: s?.missingImage ?? 0, icon: ImageOff, tone: "amber" },
       ]}
       itemName={(t) => t.name}
       renderMain={(t) => (
@@ -164,7 +165,7 @@ export default function TestimonialsManager() {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={assetUrl(t.image)} alt="" className="h-11 w-11 shrink-0 rounded-full object-cover" />
             ) : (
-              <LeadIcon><span className="text-base font-bold">{t.name.charAt(0).toUpperCase()}</span></LeadIcon>
+              <Avatar className="h-11 w-11 shrink-0 rounded-full" />
             )
           }
           title={t.name}

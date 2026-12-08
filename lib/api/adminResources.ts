@@ -6,6 +6,7 @@ import { toMultipart } from "./toMultipart";
 import type { ArticleDetail, Download, Faq, IntakeEvent } from "./resources";
 import type { Testimonial } from "./testimonials";
 import type { TeamMember } from "./team";
+import type { LeaderMessage } from "./leaderMessages";
 import type { Scholarship } from "./scholarships";
 import type { Partner } from "./partners";
 import type { ApiMeta } from "./types";
@@ -123,6 +124,20 @@ export type TeamMemberPayload = Partial<Pick<AdminTeamMember, "name" | "role" | 
 };
 
 export const teamApi = createAdminApi<AdminTeamMember, TeamMemberStats, TeamMemberPayload>("/team-member", "image");
+
+export type AdminLeaderMessage = LeaderMessage & { isPublished: boolean };
+export type LeaderMessageStats = BaseStats & { missingImage: number };
+export type LeaderMessagePayload = Partial<
+  Pick<AdminLeaderMessage, "designation" | "name" | "message" | "order" | "isPublished">
+> & {
+  /** "" removes the photo; a URL picks one from the media library. A new upload is passed as a File. */
+  image?: string;
+};
+
+export const leaderMessagesApi = createAdminApi<AdminLeaderMessage, LeaderMessageStats, LeaderMessagePayload>(
+  "/leader-message",
+  "image",
+);
 
 export const articlesApi = createAdminApi<AdminArticle, ArticleStats, ArticlePayload>("/article", "image");
 export const faqsApi = createAdminApi<AdminFaq, BaseStats, FaqPayload>("/faq");

@@ -3,12 +3,12 @@
 import { useTransition } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { LoaderCircle, Search } from "lucide-react";
+import { LoaderCircle, Search, SlidersHorizontal } from "lucide-react";
 import { FILTER_KEYS, type UniversityFilterValues } from "@/lib/universityOptions";
 import { INTAKE_MONTHS, STUDY_LEVELS, UNIVERSITY_TYPES } from "@/lib/universityOptions";
 
 const control =
-  "w-full rounded-lg border border-slate-300 bg-white px-3 py-2.5 text-sm focus:border-brand-500 focus:outline-none";
+  "w-full rounded-lg border border-brand-200 bg-white px-3 py-2.5 text-sm shadow-sm transition hover:border-brand-400 focus:border-brand-500 focus:outline-none focus:ring-2 focus:ring-brand-500/30";
 
 type Option = { value: string; label: string };
 const toOptions = (values: readonly string[]): Option[] => values.map((v) => ({ value: v, label: v }));
@@ -60,8 +60,18 @@ export default function UniversityFilters({ values, countries, subjects }: Props
         e.preventDefault();
         apply(e.currentTarget);
       }}
-      className="mb-8 grid gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:grid-cols-2 lg:grid-cols-4"
+      className="relative mb-10 grid gap-3 overflow-hidden rounded-2xl border-2 border-brand-200 bg-brand-50 p-5 shadow-[0_18px_40px_-16px_rgba(15,23,42,0.25)] sm:grid-cols-2 sm:p-6 lg:grid-cols-4"
     >
+      <span aria-hidden="true" className="absolute inset-x-0 top-0 h-1.5 bg-accent-500" />
+      <div className="mb-1 flex items-center gap-3 sm:col-span-2 lg:col-span-4">
+        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-brand-600 text-white">
+          <SlidersHorizontal aria-hidden="true" className="h-5 w-5" />
+        </span>
+        <div>
+          <h2 className="text-lg font-bold text-slate-900">Find Your University</h2>
+          <p className="text-sm text-slate-600">Filter by country, level, subject, fee and more.</p>
+        </div>
+      </div>
       <input
         name="q"
         defaultValue={values.q ?? ""}

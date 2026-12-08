@@ -5,7 +5,7 @@ import {
   User, Phone, Mail, BookOpen, GraduationCap, Languages, CalendarDays,
   Send, CheckCircle2, MessageSquareText, LoaderCircle,
 } from "lucide-react";
-import Flag from "@/components/Flag";
+import CountrySelect from "@/components/CountrySelect";
 import { api } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/types";
 import type { Country } from "@/lib/api/countries";
@@ -110,30 +110,9 @@ export default function InquiryForm({ compact, countryOptions }: Props) {
           )}
         </div>
 
-        {/* Country chips */}
         {countryOptions.length > 0 && <div>
           <Label>Preferred Country</Label>
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
-            {countryOptions.map((d) => {
-              const on = form.countries.includes(d.name);
-              return (
-                <button
-                  type="button"
-                  key={d.slug}
-                  onClick={() => toggleCountry(d.name)}
-                  aria-pressed={on}
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
-                    on
-                      ? "border-brand-600 bg-brand-600 text-white shadow-sm"
-                      : "border-slate-200 bg-white text-slate-700 hover:border-brand-300 hover:bg-brand-50"
-                  }`}
-                >
-                  <Flag code={d.code} name={d.name} className="h-3 w-4" />
-                  {d.name}
-                </button>
-              );
-            })}
-          </div>
+          <CountrySelect options={countryOptions} selected={form.countries} onToggle={toggleCountry} />
         </div>}
 
         {/* Level pills */}

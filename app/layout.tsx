@@ -7,8 +7,8 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 
 export const metadata: Metadata = {
   title: {
-    default: `${site.name} — Global Education. Greater Opportunities.`,
-    template: `%s | ${site.name}`,
+    default: site.fullName,
+    template: `%s | ${site.fullName}`,
   },
   description: site.tagline,
   metadataBase: new URL(`https://${site.domain}`),

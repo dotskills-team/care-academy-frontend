@@ -8,6 +8,8 @@ export interface Country {
   name: string;
   slug: string;
   code: string;
+  /** A continent slug (lib/api/continents.ts), or "" if not set yet */
+  continent: string;
   intro: string;
   image: string;
   tuition: string;

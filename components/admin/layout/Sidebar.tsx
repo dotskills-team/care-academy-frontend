@@ -33,8 +33,8 @@ export default function Sidebar({
         } ${open ? "translate-x-0" : "-translate-x-full"} ${hidden ? "lg:-translate-x-full" : "lg:translate-x-0"}`}
       >
         <div className="flex items-center justify-between gap-2 px-4 py-5">
-          <Link href="/admin/dashboard" className="min-w-0 flex-1">
-            <Logo className="h-auto w-full" colorClass="text-[#12306a] dark:text-white" />
+          <Link href="/admin/dashboard" className="min-w-0 flex-1 rounded-lg dark:bg-white dark:px-2.5 dark:py-1.5">
+            <Logo className="h-auto w-full" priority />
           </Link>
           <button onClick={onClose} className="lg:hidden" aria-label="Close menu">
             <X className="h-5 w-5" />

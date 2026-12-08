@@ -37,7 +37,9 @@ export default function LoginPage() {
         />
 
         <div className="relative">
-          <Logo className="h-14 w-auto" colorClass="text-white" />
+          <div className="inline-block rounded-2xl bg-white px-4 py-3 shadow-lg shadow-black/10">
+            <Logo className="h-14 w-auto" priority />
+          </div>
         </div>
 
         <div className="relative max-w-md">
@@ -97,7 +99,9 @@ export default function LoginPage() {
 
         <div className="animate-fade relative w-full max-w-[26rem]">
           <div className="mb-7 lg:hidden">
-            <Logo className="h-12 w-auto max-w-full" colorClass="text-[#12306a] dark:text-white" />
+            <div className="inline-block max-w-full rounded-xl dark:bg-white dark:px-3 dark:py-2">
+              <Logo className="h-12 w-auto max-w-full" />
+            </div>
           </div>
 
           <div className="rounded-3xl border border-white/60 bg-white/80 p-8 shadow-[0_24px_60px_-20px_rgba(12,33,80,0.25)] ring-1 ring-slate-900/5 backdrop-blur-xl dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-black/40 dark:ring-white/5 sm:p-9">

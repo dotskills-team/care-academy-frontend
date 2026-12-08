@@ -11,6 +11,7 @@ import { useCreateCountry, useUpdateCountry } from "@/lib/admin/countries";
 import { assetUrl } from "@/lib/api/client";
 import { ApiError } from "@/lib/api/types";
 import type { AdminCountry, CountryPayload } from "@/lib/api/adminCountries";
+import { useAdminContinents } from "@/lib/admin/continents";
 
 const FORM_ID = "country-form";
 
@@ -34,6 +35,7 @@ export default function CountryFormModal({ country, nextOrder, onClose }: Props)
   const [initial] = useState(() => ({
     name: country?.name ?? "",
     code: country?.code ?? "",
+    continent: country?.continent ?? "",
     intro: country?.intro ?? "",
     image: country?.image ?? "",
     tuition: country?.tuition ?? "",
@@ -49,6 +51,9 @@ export default function CountryFormModal({ country, nextOrder, onClose }: Props)
   const set = <K extends keyof typeof initial>(key: K, value: (typeof initial)[K]) =>
     setForm((current) => ({ ...current, [key]: value }));
 
+  const continents = useAdminContinents();
+  // A saved slug whose continent was deleted (or never created) counts as not chosen
+  const continentKnown = !!continents.data?.some((c) => c.slug === form.continent);
   const create = useCreateCountry();
   const update = useUpdateCountry();
   // The picked file is only sent when the form is saved
@@ -113,6 +118,7 @@ export default function CountryFormModal({ country, nextOrder, onClose }: Props)
     const payload: CountryPayload = {
       name: form.name.trim(),
       code: form.code.trim().toLowerCase(),
+      continent: continentKnown ? form.continent : "",
       intro: form.intro.trim(),
       tuition: form.tuition.trim(),
       visa: form.visa.trim(),
@@ -148,6 +154,7 @@ export default function CountryFormModal({ country, nextOrder, onClose }: Props)
   const missing = [
     form.name.trim().length < 2 && "name",
     !codeValid && "country code",
+    !continentKnown && "continent",
     form.intro.trim().length < 10 && "introduction (10+ characters)",
   ].filter(Boolean);
   const valid = missing.length === 0;
@@ -216,6 +223,35 @@ export default function CountryFormModal({ country, nextOrder, onClose }: Props)
                   </span>
                 )}
               </span>
+            </Field>
+          </div>
+
+          <div className="sm:w-1/2 sm:pr-1.5">
+            <Field
+              label="Continent"
+              required
+              hint={
+                continents.data && continents.data.length === 0
+                  ? "No continents yet: add them with “Manage continents” on the Countries page."
+                  : "Used for the Destinations menu and filter."
+              }
+              error={fieldError("continent") ?? (continents.isError ? continents.error.message : undefined)}
+            >
+              <select
+                value={continentKnown ? form.continent : ""}
+                onChange={(e) => set("continent", e.target.value)}
+                disabled={continents.isPending}
+                className={inputClass}
+              >
+                <option value="" disabled>
+                  {continents.isPending ? "Loading…" : "Choose a continent"}
+                </option>
+                {continents.data?.map((c) => (
+                  <option key={c._id} value={c.slug}>
+                    {`${c.emoji ? `${c.emoji} ` : ""}${c.name}`}
+                  </option>
+                ))}
+              </select>
             </Field>
           </div>
 

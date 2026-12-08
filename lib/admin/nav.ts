@@ -20,6 +20,7 @@ export const adminNav: NavGroup[] = [
       { label: "Downloads", href: "/admin/downloads", icon: "Download" },
       { label: "Intake Calendar", href: "/admin/intakes", icon: "CalendarDays" },
       { label: "Testimonials", href: "/admin/testimonials", icon: "MessageSquareQuote" },
+      { label: "Leadership Messages", href: "/admin/messages", icon: "Quote" },
       { label: "Team", href: "/admin/team", icon: "UsersRound" },
       { label: "Partners", href: "/admin/partners", icon: "Handshake" },
       { label: "Media Library", href: "/admin/media", icon: "Images" },

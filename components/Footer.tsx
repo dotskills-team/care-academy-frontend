@@ -16,9 +16,9 @@ export default function Footer() {
     <footer className="bg-brand-900 text-slate-300">
       <div className="container grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div>
-          <div className="inline-block rounded-xl bg-white px-4 py-3">
-            <Logo />
-          </div>
+          <Link href="/" aria-label={`${site.name} home`} className="inline-block rounded-xl bg-white px-4 py-3 transition hover:opacity-90">
+            <Logo className="h-16 w-auto" />
+          </Link>
           <p className="mt-4 text-sm leading-relaxed text-slate-400">{site.tagline}</p>
           <div className="mt-6 flex gap-3">
             {socials.map(([h, I, l]) => (
@@ -61,7 +61,21 @@ export default function Footer() {
 
       <div className="border-t border-slate-800">
         <div className="container flex flex-col items-center justify-between gap-2 py-5 text-xs text-slate-500 md:flex-row">
-          <p>© {new Date().getFullYear()} {site.name}. All rights reserved. Photos: Unsplash &amp; Pexels.</p>
+          <p className="text-center md:text-left">
+            © {new Date().getFullYear()} {site.name}. All rights reserved. Photos: Unsplash &amp; Pexels.
+            <span className="mx-2 text-slate-600">|</span>
+            <span className="whitespace-nowrap">
+              Developed by{" "}
+              <a
+                href="https://dotskillsbd.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold text-accent-400 underline decoration-accent-400/40 underline-offset-4 transition hover:text-accent-300 hover:decoration-accent-300"
+              >
+                DotSkills
+              </a>
+            </span>
+          </p>
           <p className="text-center md:text-right">
             Disclaimer: Admission and visa outcomes depend on the respective universities and
             authorities; {site.name} does not guarantee any result.
