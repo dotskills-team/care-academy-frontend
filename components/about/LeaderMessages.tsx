@@ -44,7 +44,7 @@ export default function LeaderMessages({ messages }: { messages: LeaderMessage[]
                     <p className="text-sm italic text-slate-500">Warm regards,</p>
                     {m.name && <h3 className="mt-1 text-lg font-bold text-slate-900">{m.name}</h3>}
                     <p className="font-semibold text-brand-600">{m.designation}</p>
-                    <p className="text-sm text-slate-500">{site.fullName}</p>
+                    <p className="text-sm text-slate-500">CARE Consultancy</p>
                   </div>
                 </div>
               </article>

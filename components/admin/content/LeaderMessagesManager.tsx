@@ -107,7 +107,7 @@ function LeaderMessageForm({ record, onClose }: { record?: AdminLeaderMessage; o
         <Field label="Designation" required counter={`${form.designation.length}/80`} error={fieldError("designation")}>
           <input value={form.designation} onChange={(e) => set("designation", e.target.value)} maxLength={80} placeholder="e.g. Chairman" className={inputClass} autoFocus />
         </Field>
-        <Field label="Name" counter={`${form.name.length}/80`} error={fieldError("name")}>
+        <Field label="Name" counter={`${form.name.length}/80`} hint="Optional. Left empty, no name is shown on the website." error={fieldError("name")}>
           <input value={form.name} onChange={(e) => set("name", e.target.value)} maxLength={80} className={inputClass} />
         </Field>
         <Field label="Message" required counter={`${form.message.length}/3000`} hint='Leave an empty line between paragraphs. "Warm regards" and the signature are added automatically.' error={fieldError("message")}>

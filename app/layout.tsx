@@ -11,6 +11,9 @@ export const metadata: Metadata = {
     template: `%s | ${site.fullName}`,
   },
   description: site.tagline,
+  verification: {
+    google: "vkPH-3F0xvPxSigPHFJ54SPgj0pKzAP06scrLU6gPKA",
+  },
   metadataBase: new URL(`https://${site.domain}`),
   keywords: ["study in Europe", "study abroad", "Bangladesh", "education consultancy", "universities", "scholarships", "visa"],
 };
