@@ -1,5 +1,5 @@
 // Countries with a flag file in public/images/flags/. Add the code here with the file.
-const AVAILABLE = ["es", "fi", "it", "mt", "nl", "ro", "se"];
+const AVAILABLE = ["au", "ca", "dk", "es", "eu", "fi", "gb", "it", "kr", "mt", "my", "nl", "nz", "ro", "se", "us"];
 
 // Real flag image. Windows browsers don't render flag emoji (they show "SE", "ES"...).
 export default function Flag({ code, name, className = "h-5 w-7" }: { code: string; name: string; className?: string }) {

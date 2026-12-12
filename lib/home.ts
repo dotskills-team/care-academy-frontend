@@ -3,7 +3,8 @@
 export const heroSlides = [
   {
     title: "Study in Europe with Confidence",
-    text: "From Sweden to Romania, we guide Bangladeshi students to the right university, course and country.",
+    // text: "From Sweden to Romania, we guide Bangladeshi students to the right university, course and country.",
+    text: "Personalized admissions, scholarship guidance, and visa support across the globe—offering end-to-end study abroad guidance that matches your academic goals with the right destination.",
     image: "/images/hero-1.jpg",
   },
   {
