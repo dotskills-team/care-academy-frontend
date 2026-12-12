@@ -1,6 +1,7 @@
 import SectionHeading from "@/components/SectionHeading";
 import Link from "next/link";
 import { getServices } from "@/lib/api/services";
+import { serviceAnchor } from "@/lib/menu";
 
 export const metadata = { title: "Services" };
 
@@ -24,7 +25,7 @@ export default async function ServicesPage() {
           ) : (
             <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
               {services.map((s) => (
-                <div key={s._id} className="card p-6">
+                <div key={s._id} id={serviceAnchor(s.title)} className="card scroll-mt-20 p-6">
                   <div className="text-3xl" aria-hidden="true">{s.icon || "🎓"}</div>
                   <h3 className="mt-3 break-words text-lg font-semibold text-slate-900">{s.title}</h3>
                   <p className="mt-2 text-sm text-slate-600">{s.description}</p>
