@@ -12,7 +12,7 @@ export const metadata = { title: "About Us" };
 export default async function AboutPage() {
   const [countries, messages, team] = await Promise.all([getCountries(), getLeaderMessages(), getTeamMembers()]);
   const allStats = [
-    ...(countries.length ? [{ value: String(countries.length), label: "European destinations" }] : []),
+    ...(countries.length ? [{ value: String("15+"), label: "European destinations" }] : []),
     ...stats,
   ];
 
