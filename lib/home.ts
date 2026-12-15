@@ -25,7 +25,7 @@ export const formImage = "/images/form-student.jpg";
 
 export const intro = {
   title: "Global Education. Greater Opportunities.",
-  text: "CARE – Consultancy for Academic Research & Education is based in Dhaka and guides students through every step of studying abroad, from choosing a university to settling in after arrival. We are launching with Sweden, Spain, Malta, Finland, the Netherlands, Italy and Romania.",
+  text: "CARE – Consultancy for Academic Research & Education guides students from university selection to post-arrival settlement across Europe, the USA, Canada, the UK, Australia, Malaysia, China, and South Korea.",
 };
 
 // Generic application journey; refine with the client's real process.

@@ -16,7 +16,8 @@ export default function HeroSlider({ children, destinationCount }: { children: R
   // The destination tile is left out rather than showing "0"
   const trust = [
     ...(destinationCount > 0
-      ? [{ icon: Globe2, value: String(destinationCount), label: "European destinations" }]
+      // ? [{ icon: Globe2, value: String(destinationCount), label: "European destinations" }]
+      ? [{ icon: Globe2, value: String("15+"), label: "European destinations" }]
       : []),
     ...fixedTrust,
   ];
