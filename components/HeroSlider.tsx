@@ -16,8 +16,7 @@ export default function HeroSlider({ children, destinationCount }: { children: R
   // The destination tile is left out rather than showing "0"
   const trust = [
     ...(destinationCount > 0
-      // ? [{ icon: Globe2, value: String(destinationCount), label: "European destinations" }]
-      ? [{ icon: Globe2, value: String("15+"), label: "European destinations" }]
+      ? [{ icon: Globe2, value: String("15+"), label: "Global destinations" }]
       : []),
     ...fixedTrust,
   ];
@@ -55,7 +54,7 @@ export default function HeroSlider({ children, destinationCount }: { children: R
 
         <div className="container relative pb-36 pt-16 lg:pb-44 lg:pt-24">
           <div className="max-w-2xl">
-            <p className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-accent-400">
+            <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-accent-400">
               <span className="h-px w-8 bg-accent-500" />
               Study Abroad with CARE
             </p>

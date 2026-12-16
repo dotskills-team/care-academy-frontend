@@ -36,7 +36,7 @@ export default async function HomePage() {
   const featuredServices = services.filter((s) => s.isFeatured);
   const introStats = [
     ...(countries.length
-      ? [{ value: countries.length, suffix: "", label: "European Countries", icon: "Globe2" }]
+      ? [{ value: countries.length, suffix: "", label: "Countries", icon: "Globe2" }]
       : []),
     ...(services.length
       ? [{ value: services.length, suffix: "", label: "Core Services", icon: "ClipboardCheck" }]
