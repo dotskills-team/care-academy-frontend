@@ -130,7 +130,7 @@ export function Toggle({
 }) {
   return (
     <label
-      className={`flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition ${
+      className={`relative flex cursor-pointer items-center gap-3 rounded-xl border p-3.5 transition ${
         checked
           ? "border-brand-300 bg-brand-50/60 dark:border-brand-500/40 dark:bg-brand-500/10"
           : "border-slate-200 hover:border-slate-300 dark:border-slate-700 dark:hover:border-slate-600"

@@ -9,6 +9,7 @@ import type { TeamMember } from "./team";
 import type { LeaderMessage } from "./leaderMessages";
 import type { Scholarship } from "./scholarships";
 import type { Partner } from "./partners";
+import type { Campaign } from "./campaigns";
 import type { ApiMeta } from "./types";
 
 export interface AdminRecord {
@@ -168,3 +169,24 @@ export type PartnerPayload = Partial<Pick<AdminPartner, "name" | "website" | "or
 };
 
 export const partnersApi = createAdminApi<AdminPartner, PartnerStats, PartnerPayload>("/partner", "image");
+
+export type AdminCampaign = Campaign & {
+  startsOn: string;
+  endsOn: string;
+  isPublished: boolean;
+  /** Where the dates put it today */
+  schedule: "Running" | "Scheduled" | "Ended";
+};
+export type CampaignStats = BaseStats & { running: number; ended: number };
+export type CampaignPayload = Partial<
+  Pick<
+    AdminCampaign,
+    | "title" | "badge" | "text" | "highlights" | "buttonLabel" | "buttonLink"
+    | "autoCloseSeconds" | "repeatAfterMinutes" | "startsOn" | "endsOn" | "isPublished"
+  >
+> & {
+  /** "" removes the picture; a URL picks one from the media library. A new upload is passed as a File. */
+  image?: string;
+};
+
+export const campaignsApi = createAdminApi<AdminCampaign, CampaignStats, CampaignPayload>("/campaign", "image");

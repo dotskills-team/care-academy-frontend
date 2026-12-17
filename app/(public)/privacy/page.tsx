@@ -31,7 +31,7 @@ export default function PrivacyPage() {
             your IP address for a limited time to prevent abuse.
           </p>
           <h2 className="text-xl font-semibold text-slate-900">Contact</h2>
-          <p>For privacy questions, contact us on {site.phone}{site.email ? ` or email ${site.email}` : ""}.</p>
+          <p>For privacy questions, contact us on <a href={`tel:${site.phone}`} className="text-brand-700 hover:underline">{site.phone}</a>{site.email ? ` or email ${site.email}` : ""}.</p>
         </div>
       </div>
     </section>

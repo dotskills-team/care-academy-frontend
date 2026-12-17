@@ -19,8 +19,8 @@ export default function ContactPage() {
             <h2 className="text-2xl font-bold text-slate-900">Get in Touch</h2>
             <div className="mt-6 space-y-4 text-slate-600">
               <p>📍 <strong>Address:</strong> {site.address}</p>
-              <p>📞 <strong>Phone:</strong> {site.phone}</p>
-              {site.email && <p>✉️ <strong>Email:</strong> {site.email}</p>}
+              <p>📞 <strong>Phone:</strong>{" "}<a href={`tel:${site.phone}`} className="hover:text-brand-600 hover:underline">{site.phone}</a></p>
+              {site.email && <p>✉️ <strong>Email:</strong>{" "}<a href={`mailto:${site.email}`} className="hover:text-brand-600 hover:underline">{site.email}</a></p>}
               <p>
                 💬 <strong>WhatsApp:</strong>{" "}
                 <a href={`https://wa.me/${site.whatsapp}`} className="text-brand-700 hover:underline">

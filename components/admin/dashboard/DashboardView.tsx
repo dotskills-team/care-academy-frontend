@@ -52,6 +52,7 @@ const CONTENT_PAGES: Record<string, string> = {
   testimonial: "/admin/testimonials",
   teamMember: "/admin/team",
   partner: "/admin/partners",
+  campaign: "/admin/campaigns",
 };
 
 const ACTIVITY_PAGES: Record<DashboardOverview["activity"][number]["kind"], string> = {

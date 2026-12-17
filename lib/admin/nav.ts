@@ -23,6 +23,7 @@ export const adminNav: NavGroup[] = [
       { label: "Leadership Messages", href: "/admin/messages", icon: "Quote" },
       { label: "Team", href: "/admin/team", icon: "UsersRound" },
       { label: "Partners", href: "/admin/partners", icon: "Handshake" },
+      { label: "Campaign Popup", href: "/admin/campaigns", icon: "Megaphone" },
       { label: "Media Library", href: "/admin/media", icon: "Images" },
     ],
   },

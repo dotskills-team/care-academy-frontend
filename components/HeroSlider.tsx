@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowLeft, ArrowRight, CalendarCheck, ShieldCheck, Users, Building2, Globe2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, CalendarCheck, ShieldCheck, Users, Building2, Globe2, GraduationCap } from "lucide-react";
 import { heroSlides } from "@/lib/home";
 
 const fixedTrust = [
@@ -52,8 +52,23 @@ export default function HeroSlider({ children, destinationCount }: { children: R
         </div>
         <div className="absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-brand-900/70 to-transparent" />
 
+        {/* Tall tab on the right edge, linking to the programs page */}
+        <Link
+          href="/programs"
+          className="group absolute right-0 top-1/2 z-10 flex w-11 -translate-y-1/2 flex-col items-center gap-4 overflow-hidden rounded-l-2xl border border-r-0 border-white/40 bg-gradient-to-b from-accent-400 to-accent-500 py-4 text-brand-900 shadow-[0_18px_45px_-12px_rgba(0,0,0,0.55)] transition-all duration-300 hover:w-14 hover:from-accent-400 hover:to-accent-400 focus-visible:w-14 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white/60 sm:w-14 sm:gap-5 sm:py-5 sm:hover:w-16 sm:focus-visible:w-16"
+        >
+          <span className="grid h-8 w-8 place-items-center rounded-full bg-brand-900 text-accent-400 transition-transform duration-300 group-hover:scale-110 sm:h-10 sm:w-10">
+            <GraduationCap aria-hidden className="h-4 w-4 sm:h-5 sm:w-5" />
+          </span>
+          <span className="whitespace-nowrap text-xs font-bold uppercase tracking-[0.2em] [writing-mode:vertical-rl] sm:text-sm">
+            Explore Programs
+          </span>
+          <ArrowRight aria-hidden className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 sm:h-5 sm:w-5" />
+        </Link>
+
         <div className="container relative pb-36 pt-16 lg:pb-44 lg:pt-24">
-          <div className="max-w-2xl">
+          {/* The right padding keeps the text clear of the programs tab on narrow screens */}
+          <div className="max-w-2xl pr-8 lg:pr-0">
             <p className="inline-flex items-center gap-2 text-sm font-semibold tracking-[0.18em] text-accent-400">
               <span className="h-px w-8 bg-accent-500" />
               Study Abroad with CARE

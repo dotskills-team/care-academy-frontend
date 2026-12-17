@@ -3,6 +3,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppButton from "@/components/WhatsAppButton";
 import ChatWidget from "@/components/chat/ChatWidget";
+import CampaignPopup from "@/components/CampaignPopup";
+import { getActiveCampaign } from "@/lib/api/campaigns";
 import { getCountries } from "@/lib/api/countries";
 import { getServices } from "@/lib/api/services";
 import type { MenuCountry, MenuService } from "@/lib/menu";
@@ -34,8 +36,17 @@ async function getServiceMenu(): Promise<MenuService[]> {
   }
 }
 
+// Like the menus, a failed request only leaves the popup out
+async function getPopupCampaign() {
+  try {
+    return await getActiveCampaign();
+  } catch {
+    return null;
+  }
+}
+
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-  const [countries, services] = await Promise.all([getCountryMenu(), getServiceMenu()]);
+  const [countries, services, campaign] = await Promise.all([getCountryMenu(), getServiceMenu(), getPopupCampaign()]);
   return (
     <>
       <Script id="gtm" strategy="afterInteractive">
@@ -46,6 +57,7 @@ export default async function PublicLayout({ children }: { children: React.React
       <Footer />
       <WhatsAppButton />
       <ChatWidget />
+      {campaign && <CampaignPopup campaign={campaign} />}
     </>
   );
 }

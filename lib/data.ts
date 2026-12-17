@@ -13,7 +13,7 @@ export const site = {
   domain: "careconsultancybd.com",
   phone: "+8801356908585",
   whatsapp: "8801356908585", // digits only, no + or spaces
-  email: "", // TODO: create after careconsultancybd.com is activated
+  email: "info@careacademic.com",
   address: "El Dorado (MIA Tower), 59 West Agargaon, Sher-E-Bangla Nagar, Dhaka, Bangladesh",
   mapEmbed:
     "https://www.google.com/maps?q=59+West+Agargaon+Sher-E-Bangla+Nagar+Dhaka&output=embed",
@@ -29,10 +29,9 @@ export const site = {
 export const nav = [
   { label: "Home", href: "/" },
   { label: "Destinations", href: "/destinations" },
-  { label: "Programs", href: "/programs" },
+  { label: "Scholarships", href: "/#scholarships" },
   { label: "Universities", href: "/universities" },
   { label: "Services", href: "/services" },
-  { label: "Resources", href: "/resources" },
   { label: "About Us", href: "/about" },
   { label: "Contact Us", href: "/contact" },
 ];

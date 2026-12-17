@@ -84,7 +84,7 @@ function DownloadForm({ download, onClose }: { download?: AdminDownload; onClose
     >
       <Section icon={FileUp} title="File" description="PDF, Word, Excel or PowerPoint, up to 10 MB.">
         <div>
-          <label className="flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center transition focus-within:ring-4 focus-within:ring-brand-500/30 hover:border-brand-400 dark:border-slate-700 dark:bg-slate-800/40">
+          <label className="relative flex cursor-pointer flex-col items-center gap-2 rounded-xl border-2 border-dashed border-slate-300 bg-slate-50 px-4 py-6 text-center transition focus-within:ring-4 focus-within:ring-brand-500/30 hover:border-brand-400 dark:border-slate-700 dark:bg-slate-800/40">
             <FileUp className="h-6 w-6 text-brand-600 dark:text-brand-300" />
             <span className="break-all text-sm font-semibold text-slate-700 dark:text-slate-200">
               {file

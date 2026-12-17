@@ -9,10 +9,11 @@ import { TESTIMONIALS_TAG } from "@/lib/api/testimonials";
 import { TEAM_TAG } from "@/lib/api/team";
 import { SCHOLARSHIPS_TAG } from "@/lib/api/scholarships";
 import { PARTNERS_TAG } from "@/lib/api/partners";
+import { CAMPAIGNS_TAG } from "@/lib/api/campaigns";
 import { RESOURCES_TAG } from "@/lib/api/resources";
 
 // Called by the API after content changes, so the public pages update at once.
-const ALLOWED_TAGS: string[] = [COUNTRIES_TAG, UNIVERSITIES_TAG, PROGRAMS_TAG, SERVICES_TAG, RESOURCES_TAG, TESTIMONIALS_TAG, TEAM_TAG, SCHOLARSHIPS_TAG, PARTNERS_TAG];
+const ALLOWED_TAGS: string[] = [COUNTRIES_TAG, UNIVERSITIES_TAG, PROGRAMS_TAG, SERVICES_TAG, RESOURCES_TAG, TESTIMONIALS_TAG, TEAM_TAG, SCHOLARSHIPS_TAG, PARTNERS_TAG, CAMPAIGNS_TAG];
 
 // Compare digests so the check takes the same time whatever the input looks like
 const digest = (value: string) => createHash("sha256").update(value).digest();
