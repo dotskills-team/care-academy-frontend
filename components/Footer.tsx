@@ -2,7 +2,7 @@ import Link from "next/link";
 import { MapPin, Mail, Phone } from "lucide-react";
 import Logo from "@/components/Logo";
 import { Facebook, Instagram, Linkedin } from "@/components/SocialIcons";
-import { nav, site } from "@/lib/data";
+import { footerNav, site } from "@/lib/data";
 
 type Social = [string, React.ComponentType<React.SVGProps<SVGSVGElement>>, string];
 const socials = ([
@@ -32,7 +32,7 @@ export default function Footer() {
         <div>
           <h4 className="mb-4 text-sm font-semibold uppercase tracking-wider text-white">Quick Links</h4>
           <ul className="space-y-2 text-sm">
-            {nav.map((item) => (
+            {footerNav.map((item) => (
               <li key={item.href}>
                 <Link href={item.href} className="transition hover:text-accent-400">{item.label}</Link>
               </li>
