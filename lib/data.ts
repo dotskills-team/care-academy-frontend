@@ -36,6 +36,17 @@ export const nav = [
   { label: "Contact Us", href: "/contact" },
 ];
 
+export const footerNav = [
+  { label: "Home", href: "/" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "Scholarships", href: "/#scholarships" },
+  { label: "Universities", href: "/universities" },
+  { label: "Services", href: "/services" },
+  { label: "About Us", href: "/about" },
+  { label: "Resources", href: "/resources" },
+  { label: "Contact Us", href: "/contact" },
+];
+
 // Countries come from the API (lib/api/countries.ts). The destination count shown next
 // to these stats is added by the pages.
 export const stats = [
